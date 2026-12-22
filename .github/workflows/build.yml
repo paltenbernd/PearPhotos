@@ -1,0 +1,166 @@
+# Builds Pear Photos for Linux (with unit tests and DEB, plus the user interface of the web version
+# with CONFIG+=web_ui) and for the web (WebAssembly with threads).
+# After every run the results can be downloaded under "Actions" -> run -> "Artifacts".
+#
+# Publishing a new version (GitHub release), either:
+#   - in the browser: Actions -> Build -> "Run workflow" -> tick "Release" -> Run
+#     (the tag v<APP_VERSION> from src/common.pri is created automatically)
+#   - with Git:       git tag v1.0.0 && git push origin v1.0.0
+# The version must match APP_VERSION in src/common.pri.
+
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "GitHub-Release fuer die Version aus src/common.pri veroeffentlichen"
+        type: boolean
+        default: false
+
+env:
+  QT_VERSION: "6.12.1"
+  EMSDK_VERSION: "5.0.5"     # must match the Qt version (Qt documentation "Qt for WebAssembly")
+
+jobs:
+  linux:
+    name: Linux (Tests + DEB)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            g++ make pkg-config qmake6 qt6-base-dev qt6-base-dev-tools qt6-l10n-tools qt6-tools-dev-tools \
+            qt6-multimedia-dev libqt6svg6 qt6-qpa-plugins libqt6sql6-sqlite libssl-dev \
+            libheif-dev libheif-plugin-libde265 ffmpeg dpkg-dev
+
+      - name: Build, test, make the DEB
+        run: ./packaging/build-deb.sh
+
+      - name: User interface of the web version (CONFIG+=web_ui, with tst_webui)
+        run: |
+          mkdir -p build/web_ui && cd build/web_ui
+          qmake6 CONFIG+=web_ui ../../PearPhotos.pro
+          make -j"$(nproc)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pearphotos-deb
+          path: build/*.deb
+
+  wasm:
+    name: WebAssembly
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt for WebAssembly with threads (aqtinstall)
+        run: |
+          pip install aqtinstall
+          aqt list-qt all_os wasm --arch "$QT_VERSION" || true
+          # --autodesktop also installs the matching desktop Qt for the host tools
+          aqt install-qt all_os wasm "$QT_VERSION" wasm_multithread --autodesktop -m qtmultimedia -O "$HOME/Qt"
+          ls "$HOME/Qt/$QT_VERSION"
+
+      - name: Emscripten cache
+        uses: actions/cache@v4
+        with:
+          path: ~/emsdk
+          key: emsdk-${{ env.EMSDK_VERSION }}
+
+      - name: Install Emscripten
+        run: |
+          [ -d "$HOME/emsdk" ] || git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
+          cd "$HOME/emsdk"
+          ./emsdk install "$EMSDK_VERSION"
+          ./emsdk activate "$EMSDK_VERSION"
+
+      - name: Build the web version
+        run: |
+          source "$HOME/emsdk/emsdk_env.sh"
+          QT_WASM="$HOME/Qt/$QT_VERSION/wasm_multithread" ./packaging/build-wasm.sh
+
+      - name: Smoke test in the browser (headless Chrome)
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          python packaging/smoke-test-wasm.py build/wasm build/wasm-screenshot.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pearphotos-web
+          path: |
+            build/pearphotos-web.tar.gz
+            packaging/nginx-pearphotos.conf
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pearphotos-web-screenshot
+          path: build/wasm-screenshot.png
+          if-no-files-found: ignore
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release)
+    needs: [linux, wasm]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Determine and check the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(sed -n 's/^APP_VERSION *= *//p' src/common.pri | tr -d '[:space:]')"
+          TAG="v${VERSION}"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "${TAG}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match APP_VERSION=${VERSION} in src/common.pri"; exit 1
+          fi
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "Release ${TAG} exists already - increase APP_VERSION in src/common.pri first"; exit 1
+          fi
+          echo "TAG=${TAG}" >> "$GITHUB_ENV"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Files with fixed names
+        run: |
+          mkdir -p release
+          cp "$(find dist/pearphotos-web -name 'pearphotos-web.tar.gz')" release/pearphotos-web.tar.gz
+          cp "$(find dist/pearphotos-web -name 'nginx-pearphotos.conf')" release/nginx-pearphotos.conf
+          cp dist/pearphotos-deb/*.deb release/
+          ls -la release
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<EOF
+          Pear Photos ${TAG}
+
+          **Web version on the server:**
+          \`\`\`
+          curl -LO https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/pearphotos-web.tar.gz
+          sudo tar -C /var/www/pearphotos -xzf pearphotos-web.tar.gz
+          \`\`\`
+
+          **Linux:** \`pearphotos_*.deb\`
+          EOF
+          gh release create "${TAG}" release/* --target "${GITHUB_SHA}" \
+            --title "Pear Photos ${TAG}" --notes-file notes.md

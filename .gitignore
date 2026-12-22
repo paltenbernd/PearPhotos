@@ -1,0 +1,6 @@
+build/*
+!build/.gitkeep
+*.pro.user
+*.qm
+.qmake.stash
+__pycache__/

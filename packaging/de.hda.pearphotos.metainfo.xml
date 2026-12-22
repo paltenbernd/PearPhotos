@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.hda.pearphotos</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Pear Photos</name>
+  <summary>Photos and videos in the style of Apple Photos, from iCloud and Nextcloud</summary>
+  <summary xml:lang="de">Fotos und Videos im Stil von Apple Fotos, aus iCloud und Nextcloud</summary>
+
+  <developer id="de.hda">
+    <name>Peter Altenbernd</name>
+  </developer>
+  <update_contact>peter.altenbernd@h-da.de</update_contact>
+
+  <description>
+    <p>
+      Pear Photos shows the photos and videos of an iCloud photo library and of chosen Nextcloud folders in
+      one library, in the style of Apple Photos. Photos and videos can be moved from iCloud to Nextcloud: they
+      become JPEG and MP4 files and keep their date, in the file and on the server.
+    </p>
+    <p xml:lang="de">
+      Pear Photos zeigt die Fotos und Videos einer iCloud-Fotomediathek und ausgewählter Nextcloud-Ordner in
+      einer Mediathek im Stil von Apple Fotos. Fotos und Videos lassen sich von iCloud zur Nextcloud
+      verschieben: Sie werden zu JPEG- und MP4-Dateien und behalten ihr Datum, in der Datei und auf dem Server.
+    </p>
+    <ul>
+      <li>Years, Months and All Photos as in Apple Photos</li>
+      <li>Favorites, videos and Recently Deleted</li>
+      <li>Viewer with zoom and video playback</li>
+      <li>Move to Nextcloud, import from and export to the disk</li>
+      <li>Nextcloud online (WebDAV) or as a local folder synced by the desktop client</li>
+    </ul>
+    <ul xml:lang="de">
+      <li>Jahre, Monate und Alle Fotos wie bei Apple Fotos</li>
+      <li>Favoriten, Videos und Zuletzt gelöscht</li>
+      <li>Großansicht mit Zoom und Videowiedergabe</li>
+      <li>Verschieben zur Nextcloud, Import von und Export auf die Festplatte</li>
+      <li>Nextcloud online (WebDAV) oder als lokaler, vom Desktop-Client synchronisierter Ordner</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">de.hda.pearphotos.desktop</launchable>
+  <provides>
+    <binary>pearphotos</binary>
+  </provides>
+  <icon type="stock">pearphotos</icon>
+  <categories>
+    <category>Graphics</category>
+    <category>Photography</category>
+  </categories>
+  <keywords>
+    <keyword>photos</keyword>
+    <keyword>videos</keyword>
+    <keyword>Nextcloud</keyword>
+    <keyword>iCloud</keyword>
+    <keyword xml:lang="de">Fotos</keyword>
+  </keywords>
+
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <releases>
+    <release version="1.0.0" date="2026-11-17">
+      <description>
+        <p>First release.</p>
+        <p xml:lang="de">Erste Veröffentlichung.</p>
+      </description>
+    </release>
+  </releases>
+</component>

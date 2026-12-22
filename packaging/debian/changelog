@@ -1,0 +1,9 @@
+pearphotos (1.0.0) unstable; urgency=medium
+
+  * First release: Apple-Photos-style library for KDE Plasma with iCloud
+    Photos and several Nextcloud accounts and folders; Years, Months, All
+    Photos, favorites, videos, Recently Deleted, viewer with video playback;
+    moving from iCloud to Nextcloud (HEIC to JPEG, videos to MP4, creation
+    date kept), import and export.
+
+ -- Peter Altenbernd <peter.altenbernd@h-da.de>  Tue, 17 Nov 2026 12:00:00 +0100

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Pear Photos
+GenericName=Photos
+GenericName[de]=Fotos
+Comment=Photos and videos in the style of Apple Photos, from iCloud and Nextcloud
+Comment[de]=Fotos und Videos im Stil von Apple Fotos, aus iCloud und Nextcloud
+Exec=/usr/bin/pearphotos
+Icon=/usr/share/icons/hicolor/256x256/apps/pearphotos.png
+Terminal=false
+Categories=Graphics;Photography;Viewer;Qt;
+Keywords=photos;pictures;videos;gallery;nextcloud;icloud;Fotos;Bilder;Videos;
+StartupWMClass=pearphotos
+StartupNotify=true
+SingleMainWindow=true

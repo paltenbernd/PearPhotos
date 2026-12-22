@@ -1,0 +1,20 @@
+Package: pearphotos
+Version: 1.0.0
+Section: graphics
+Priority: optional
+Architecture: amd64
+Depends: @SHLIBS@, libqt6sql6-sqlite, qt6-qpa-plugins, ffmpeg, libheif-plugin-libde265
+Recommends: kwalletmanager | gnome-keyring, qt6-translations-l10n, qt6-image-formats-plugins, gstreamer1.0-libav, gstreamer1.0-plugins-good
+Maintainer: Peter Altenbernd <peter.altenbernd@h-da.de>
+Description: Photos and videos in the style of Apple Photos, from iCloud and Nextcloud
+ Pear Photos is a Qt/C++ photo application for KDE Plasma in the style of
+ Apple Photos. It shows the photos and videos of an iCloud photo library and
+ of chosen Nextcloud folders (with sub-folders) in one library: Years, Months
+ and All Photos, favorites, videos, Recently Deleted, a viewer with zoom and
+ video playback. Items can be moved from iCloud to Nextcloud (HEIC becomes
+ JPEG with EXIF, videos become MP4/H.264; the creation date is kept in the
+ file, as file time and on the server), between Nextcloud folders, imported
+ from and exported to the disk. Nextcloud can be used online (WebDAV, with
+ account data) or as a local folder synced by the Nextcloud desktop client
+ (no account data needed). Passwords are stored encrypted
+ (freedesktop Secret Service / KWallet, AES-encrypted file as fallback).

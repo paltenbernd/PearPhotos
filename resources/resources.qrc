@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file alias="pearphotos.svg">icons/pearphotos.svg</file>
+        <file alias="pearphotos-64.png">icons/pearphotos-64.png</file>
+        <file alias="pearphotos-256.png">icons/pearphotos-256.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,10 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pear Photos application icon (variant C): the green Pear band on top with a
+       white pear (as Pear Calendar, Pear Remind and Pear Notes) and a colourful
+       eight-petal blossom in the style of Apple Photos on white below it. -->
+<defs><clipPath id="card"><rect x="16" y="16" width="480" height="480" rx="96"/></clipPath></defs>
+<g clip-path="url(#card)"><rect x="16" y="16" width="480" height="480" fill="#fff"/><rect x="16" y="16" width="480" height="136" fill="#4CB944"/></g>
+<rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#e2e2e2" stroke-width="2"/>
+<ellipse cx="0" cy="-64" rx="37" ry="68" fill="#F9A11B" fill-opacity="0.82" transform="translate(256 320) rotate(0)"/><ellipse cx="0" cy="-64" rx="37" ry="68" fill="#FCD535" fill-opacity="0.82" transform="translate(256 320) rotate(45)"/><ellipse cx="0" cy="-64" rx="37" ry="68" fill="#A6CE39" fill-opacity="0.82" transform="translate(256 320) rotate(90)"/><ellipse cx="0" cy="-64" rx="37" ry="68" fill="#3DB38A" fill-opacity="0.82" transform="translate(256 320) rotate(135)"/><ellipse cx="0" cy="-64" rx="37" ry="68" fill="#3A8FD9" fill-opacity="0.82" transform="translate(256 320) rotate(180)"/><ellipse cx="0" cy="-64" rx="37" ry="68" fill="#7A5BA7" fill-opacity="0.82" transform="translate(256 320) rotate(225)"/><ellipse cx="0" cy="-64" rx="37" ry="68" fill="#C34A97" fill-opacity="0.82" transform="translate(256 320) rotate(270)"/><ellipse cx="0" cy="-64" rx="37" ry="68" fill="#EE4036" fill-opacity="0.82" transform="translate(256 320) rotate(315)"/><circle cx="256" cy="320" r="22" fill="#fff"/>
+<g transform="translate(256 90) scale(1.1)"><path d="M0 -32 L3 -46" stroke="#6D4C2F" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M3 -42 C12 -58 30 -56 34 -49 C26 -38 10 -36 3 -42 Z" fill="#2E7D32"/><path d="M0 -34 C13 -34 15 -16 20 -4 C36 10 38 44 0 44 C-38 44 -36 10 -20 -4 C-15 -16 -13 -34 0 -34 Z" fill="#ffffff"/></g>
+</svg>
