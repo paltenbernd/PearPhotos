@@ -60,6 +60,19 @@ void WebPlatform::persist()
 #endif
 }
 
+// Lets the thread of a worker really sleep while it has nothing to do.
+void WebPlatform::keepThreadAsleep(QTimer &timer, QObject &worker)
+{
+#ifdef Q_OS_WASM
+    timer.setParent(&worker);
+    timer.setInterval(60000);
+    timer.start();
+#else
+    Q_UNUSED(timer)
+    Q_UNUSED(worker)
+#endif
+}
+
 // Sets the title of the browser tab.
 void WebPlatform::setTitle(const QString &title)
 {

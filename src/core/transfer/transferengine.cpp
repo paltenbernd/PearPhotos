@@ -1,4 +1,5 @@
 #include "transferengine.h"
+#include "web/webplatform.h"
 #include "model/duplicatescan.h"
 #include <QImageReader>
 #include <QBuffer>
@@ -83,6 +84,7 @@ TransferEngine::TransferEngine(const QString &databasePath, const QString &workD
     , m_useKeyring(useKeyring)
     , m_credentialDirectory(credentialDirectory)
 {
+    WebPlatform::keepThreadAsleep(m_sleepTimer, *this); // browser: see there
 }
 
 // Frees the connections.

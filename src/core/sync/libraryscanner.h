@@ -7,6 +7,7 @@
 #include "storage/librarystore.h"
 #include "sync/accountconnections.h"
 #include <QObject>
+#include <QTimer>
 #include <QStringList>
 #include <memory>
 
@@ -76,6 +77,7 @@ private:
     QString m_databasePath;
     bool m_useKeyring;
     QString m_credentialDirectory;
+    QTimer m_sleepTimer; // browser: lets the thread sleep while idle (WebPlatform::keepThreadAsleep)
     std::unique_ptr<CredentialStore> m_credentials;
     std::unique_ptr<LibraryStore> m_store;
     std::unique_ptr<AccountConnections> m_connections;

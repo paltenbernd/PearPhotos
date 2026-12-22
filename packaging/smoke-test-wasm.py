@@ -5,9 +5,10 @@ Smoke test of the web version: serves build/wasm with the headers for cross-orig
 (as nginx does), starts it in a headless Chromium/Chrome and checks that
 - the program has started (it sets the title of the tab to "Pear Photos"),
 - the window has been drawn (the screenshot is not empty),
-- the browser console contains no errors.
+- the browser console contains no errors,
+- the idle program does not keep the processor busy (threads that do not sleep).
 
-    pip install playwright pillow && playwright install chromium    (or use an installed Chrome)
+    pip install playwright pillow psutil && playwright install chromium    (or use an installed Chrome)
     python3 packaging/smoke-test-wasm.py build/wasm build/wasm-screenshot.png
 """
 import functools
@@ -18,11 +19,13 @@ import sys
 import threading
 import time
 
+import psutil
 from PIL import Image, ImageStat
 from playwright.sync_api import sync_playwright
 
 WEB_DIR, SCREENSHOT = sys.argv[1], sys.argv[2]
 TIMEOUT_S = 120
+MAX_IDLE_CPU = 50  # percent of one core, all processes of the browser together
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -48,6 +51,24 @@ def browser_path():
         if found:
             return found
     return None
+
+
+def idle_cpu(seconds: float = 10) -> float:
+    """CPU use of all browser processes (children of this script) in percent of one core."""
+    processes = psutil.Process().children(recursive=True)
+    for process in processes:
+        try:
+            process.cpu_percent(None)
+        except psutil.Error:
+            pass
+    time.sleep(seconds)
+    total = 0.0
+    for process in processes:
+        try:
+            total += process.cpu_percent(None)
+        except psutil.Error:
+            pass
+    return total
 
 
 def drawn(png: bytes) -> bool:
@@ -79,16 +100,18 @@ def main() -> int:
             if title == "Pear Photos" and drawn(png):
                 break
         time.sleep(3)
+        cpu = idle_cpu()
         png = page.screenshot()
         isolated = page.evaluate("crossOriginIsolated")
         open(SCREENSHOT, "wb").write(png)
         browser.close()
     server.shutdown()
 
-    print(f"Start: {time.time() - start:.1f} s, title: {title!r}, cross-origin isolated: {isolated}")
+    print(f"Start: {time.time() - start:.1f} s, title: {title!r}, cross-origin isolated: {isolated}, "
+          f"idle CPU: {cpu:.0f} % (at most {MAX_IDLE_CPU} %)")
     for e in errors:
         print(f"Console error: {e}")
-    ok = title == "Pear Photos" and drawn(png) and isolated and not errors
+    ok = title == "Pear Photos" and drawn(png) and isolated and not errors and cpu <= MAX_IDLE_CPU
     print("OK" if ok else "FAILED")
     return 0 if ok else 1
 

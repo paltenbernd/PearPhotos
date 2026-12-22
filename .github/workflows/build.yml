@@ -94,7 +94,7 @@ jobs:
 
       - name: Smoke test in the browser (headless Chrome)
         run: |
-          pip install playwright pillow
+          pip install playwright pillow psutil
           python -m playwright install --with-deps chromium
           python packaging/smoke-test-wasm.py build/wasm build/wasm-screenshot.png
           # the screenshot also in the log (base64 PNG), for diagnosis

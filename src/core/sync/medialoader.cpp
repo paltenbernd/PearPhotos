@@ -1,4 +1,5 @@
 #include "medialoader.h"
+#include "web/webplatform.h"
 #include "media/exif.h"
 #include "media/mediadecoder.h"
 #include "media/mp4duration.h"
@@ -68,6 +69,7 @@ LoaderBase::LoaderBase(const QString &databasePath, const QString &cacheDirector
     , m_useKeyring(useKeyring)
     , m_credentialDirectory(credentialDirectory)
 {
+    WebPlatform::keepThreadAsleep(m_sleepTimer, *this); // browser: see there
 }
 
 // Frees the connections.

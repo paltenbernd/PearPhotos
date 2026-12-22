@@ -63,6 +63,12 @@
   </supports>
 
   <releases>
+    <release version="1.0.1" date="2026-12-22">
+      <description>
+        <p>Web version (WebAssembly) for Nextcloud in the browser; properties dialog and slide show; dialogs that never block.</p>
+        <p xml:lang="de">Web-Version (WebAssembly) für Nextcloud im Browser; Eigenschaften und Dia-Show; Dialoge, die nie blockieren.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-11-17">
       <description>
         <p>First release.</p>

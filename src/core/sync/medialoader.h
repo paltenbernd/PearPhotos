@@ -8,6 +8,7 @@
 #include <QImage>
 #include <QList>
 #include <QObject>
+#include <QTimer>
 #include <QSet>
 #include <memory>
 
@@ -38,6 +39,7 @@ protected:
     QString m_cacheDirectory;
     bool m_useKeyring;
     QString m_credentialDirectory;
+    QTimer m_sleepTimer; // browser: lets the thread sleep while idle (WebPlatform::keepThreadAsleep)
     std::unique_ptr<CredentialStore> m_credentials;
     std::unique_ptr<LibraryStore> m_store;
     std::unique_ptr<AccountConnections> m_connections;

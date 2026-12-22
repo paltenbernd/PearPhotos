@@ -1,4 +1,5 @@
 #include "libraryscanner.h"
+#include "web/webplatform.h"
 #include "transfer/transferplan.h"
 #include "media/mediadates.h"
 #include <QCoreApplication>
@@ -22,6 +23,7 @@ LibraryScanner::LibraryScanner(const QString &databasePath, bool useKeyring, con
     , m_useKeyring(useKeyring)
     , m_credentialDirectory(credentialDirectory)
 {
+    WebPlatform::keepThreadAsleep(m_sleepTimer, *this); // browser: see there
 }
 
 // Frees the connections.

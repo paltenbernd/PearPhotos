@@ -12,6 +12,7 @@
 #include <QHash>
 #include <QList>
 #include <QObject>
+#include <QTimer>
 #include <QSet>
 #include <QStringList>
 #include <atomic>
@@ -361,6 +362,7 @@ private:
     std::unique_ptr<AccountConnections> m_connections;
     bool m_useKeyring;
     QString m_credentialDirectory;
+    QTimer m_sleepTimer; // browser: lets the thread sleep while idle (WebPlatform::keepThreadAsleep)
 };
 
 #endif // TRANSFERENGINE_H
