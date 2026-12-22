@@ -6,7 +6,6 @@
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QStandardPaths>
-#include <QUrl>
 #include <QUuid>
 #include <QVariant>
 #include <QTimeZone>
@@ -116,16 +115,10 @@ LibraryStore::LibraryStore(const QString &path)
 {
     QDir().mkpath(QFileInfo(path).absolutePath());
     QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), m_connectionName);
-#ifdef Q_OS_WASM
-    // In the browser the file locks of the file system do nothing, but every thread has a
-    // connection of its own: SQLite locks with a lock file there instead (creating it is atomic).
-    db.setDatabaseName(QStringLiteral("file:") + QString::fromUtf8(QUrl::toPercentEncoding(path, "/"))
-                       + QStringLiteral("?vfs=unix-dotfile"));
-    db.setConnectOptions(QStringLiteral("QSQLITE_BUSY_TIMEOUT=10000;QSQLITE_OPEN_URI"));
-#else
+    // In the browser the file locks of the file system do nothing, but all connections (one per
+    // thread) are in the same process: SQLite keeps their locks among each other itself.
     db.setDatabaseName(path);
     db.setConnectOptions(QStringLiteral("QSQLITE_BUSY_TIMEOUT=10000"));
-#endif
     m_open = db.open();
     if (m_open)
         createSchema();
@@ -158,7 +151,12 @@ bool LibraryStore::isOpen() const
 void LibraryStore::createSchema()
 {
     QSqlQuery query(QSqlDatabase::database(m_connectionName));
+#ifdef Q_OS_WASM
+    // in the browser without WAL: it needs shared memory of the file system, which is only emulated there
+    query.exec(QStringLiteral("PRAGMA journal_mode=DELETE"));
+#else
     query.exec(QStringLiteral("PRAGMA journal_mode=WAL"));
+#endif
     query.exec(QStringLiteral("CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, type TEXT, name TEXT, "
                               "server TEXT, login TEXT, user_id TEXT, position INTEGER)"));
     // picture fingerprints (for the duplicates), by MediaItem::cacheKey(); empty data: none can be made

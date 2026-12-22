@@ -3,7 +3,7 @@ CONFIG += c++17
 !wasm: CONFIG += link_pkgconfig # nothing to find with pkg-config in the browser build
 ROOT = $$PWD/..
 INCLUDEPATH += $$PWD/core
-APP_VERSION = 1.0.2
+APP_VERSION = 1.0.3
 DEFINES += APP_VERSION=\\\"$$APP_VERSION\\\"
 QMAKE_CXXFLAGS += -Wall -Wextra
 # Web version (WebAssembly, see packaging/build-wasm.sh): only Nextcloud online (through the

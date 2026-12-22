@@ -45,6 +45,7 @@ EM_JS(int, pearphotos_xhr_send,
               request.send(bodyLength > 0 ? HEAPU8.slice(body, body + bodyLength) : null);
           } catch (e) {
               answer.error = String(e && e.message ? e.message : e);
+              console.warn('Pear Photos: ' + UTF8ToString(method) + ' failed: ' + answer.error);
               return 0;
           }
           answer.status = request.status;
@@ -60,6 +61,11 @@ EM_JS(int, pearphotos_xhr_send,
           }
           if (request.status === 0)
               answer.error = 'The server cannot be reached.';
+          if (request.status === 0 || request.status >= 400) {
+              // for diagnosis in the console of the browser (only the path, never the login)
+              var shown = new URL(UTF8ToString(url), location.href).pathname;
+              console.warn('Pear Photos: ' + UTF8ToString(method) + ' ' + shown + ' -> HTTP ' + request.status);
+          }
           return request.status;
       });
 
