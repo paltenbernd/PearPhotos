@@ -6,7 +6,8 @@ Smoke test of the web version: serves build/wasm with the headers for cross-orig
 - the program has started (it sets the title of the tab to "Pear Photos"),
 - the window has been drawn (the screenshot is not empty),
 - the browser console contains no errors,
-- the idle program does not keep the processor busy (threads that do not sleep).
+- the idle program does not keep the processor busy (threads that do not sleep),
+- it also starts when a lock file of the index was saved with the data (left over in the browser).
 
     pip install playwright pillow psutil && playwright install chromium    (or use an installed Chrome)
     python3 packaging/smoke-test-wasm.py build/wasm build/wasm-screenshot.png
@@ -14,6 +15,7 @@ Smoke test of the web version: serves build/wasm with the headers for cross-orig
 import functools
 import http.server
 import io
+import os
 import shutil
 import sys
 import threading
@@ -28,6 +30,27 @@ TIMEOUT_S = 120
 MAX_IDLE_CPU = 50  # percent of one core, all processes of the browser together
 
 
+# A page on the same address that puts a lock file of the index into the saved data of the
+# browser (as if the data had been saved while a thread was writing).
+STALE_LOCK_PAGE = "/stale-lock-test.html"
+STALE_LOCK_HTML = """<!doctype html><title>preparing</title><script>
+const request = indexedDB.open('/pearphotos', 21);
+request.onupgradeneeded = () => {
+  const db = request.result;
+  if (!db.objectStoreNames.contains('FILE_DATA'))
+    db.createObjectStore('FILE_DATA').createIndex('timestamp', 'timestamp', {unique: false});
+};
+request.onsuccess = () => {
+  const db = request.result;
+  const transaction = db.transaction(['FILE_DATA'], 'readwrite');
+  const store = transaction.objectStore('FILE_DATA');
+  store.put({timestamp: new Date(), mode: 16877}, '/pearphotos');
+  store.put({timestamp: new Date(), mode: 16877}, '/pearphotos/library.db.lock');
+  transaction.oncomplete = () => { db.close(); document.title = 'prepared'; };
+};
+</script>"""
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     """Static files with the headers nginx sends (threads need cross-origin isolation)."""
 
@@ -39,6 +62,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cross-Origin-Embedder-Policy", "require-corp")
         self.send_header("Cache-Control", "no-cache")
         super().end_headers()
+
+    def do_GET(self):
+        if self.path == STALE_LOCK_PAGE:
+            body = STALE_LOCK_HTML.encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        super().do_GET()
 
     def log_message(self, *args):
         pass
@@ -104,6 +138,26 @@ def main() -> int:
         png = page.screenshot()
         isolated = page.evaluate("crossOriginIsolated")
         open(SCREENSHOT, "wb").write(png)
+
+        # start with a lock file left in the saved data: a hanging page also hangs Playwright,
+        # so a watchdog ends the test then
+        def hung():
+            print("Start with a left-over lock file: the page hangs\nFAILED", flush=True)
+            os._exit(1)
+
+        watchdog = threading.Timer(90, hung)
+        watchdog.start()
+        locked = browser.new_context().new_page()
+        base = url.rsplit("/", 1)[0]
+        locked.goto(base + STALE_LOCK_PAGE)
+        locked.wait_for_function("document.title === 'prepared'", timeout=10000)
+        locked.goto(url, wait_until="commit")
+        locked_title, locked_start = "", time.time()
+        while time.time() - locked_start < 60 and locked_title != "Pear Photos":
+            time.sleep(2)
+            locked_title = locked.title()
+        watchdog.cancel()
+        print(f"Start with a left-over lock file: {time.time() - locked_start:.1f} s, title: {locked_title!r}")
         browser.close()
     server.shutdown()
 
@@ -111,7 +165,8 @@ def main() -> int:
           f"idle CPU: {cpu:.0f} % (at most {MAX_IDLE_CPU} %)")
     for e in errors:
         print(f"Console error: {e}")
-    ok = title == "Pear Photos" and drawn(png) and isolated and not errors and cpu <= MAX_IDLE_CPU
+    ok = (title == "Pear Photos" and drawn(png) and isolated and not errors and cpu <= MAX_IDLE_CPU
+          and locked_title == "Pear Photos")
     print("OK" if ok else "FAILED")
     return 0 if ok else 1
 

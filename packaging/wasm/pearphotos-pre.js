@@ -140,9 +140,35 @@ Module.preRun.push(function () {
         if (--waiting === 0)
             removeRunDependency('pearphotos-start');
     }
+    // SQLite locks the index with a lock file (src/core/storage/librarystore.cpp). If the data was
+    // saved while a thread was writing, the lock was saved with it and would block every start.
+    // Before the program runs no lock can be valid (every tab has its own copy of the data).
+    function removeStaleLocks(folder) {
+        var names = [];
+        try {
+            names = FS.readdir(folder);
+        } catch (error) {
+            return;
+        }
+        names.forEach(function (name) {
+            if (name.slice(-5) !== '.lock')
+                return;
+            var path = folder + '/' + name;
+            try {
+                if (FS.isDir(FS.stat(path).mode))
+                    FS.rmdir(path);
+                else
+                    FS.unlink(path);
+            } catch (error) {
+                console.warn('Pear Photos: ' + path + ' could not be removed: ' + error);
+            }
+        });
+    }
+
     FS.syncfs(true, function (error) {
         if (error)
             console.warn('Pear Photos: the saved data could not be loaded: ' + error);
+        removeStaleLocks(persistentFolder);
         oneDone();
     });
     loadSecrets().catch(function (error) {

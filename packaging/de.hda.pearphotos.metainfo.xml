@@ -63,6 +63,12 @@
   </supports>
 
   <releases>
+    <release version="1.0.2" date="2026-12-22">
+      <description>
+        <p>Web version: starts again when a lock of the index was left in the browser; the threads sleep while idle.</p>
+        <p xml:lang="de">Web-Version: startet auch mit einer liegengebliebenen Sperre des Index; die Threads schlafen im Leerlauf.</p>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-12-22">
       <description>
         <p>Web version (WebAssembly) for Nextcloud in the browser; properties dialog and slide show; dialogs that never block.</p>
