@@ -39,7 +39,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             g++ make pkg-config qmake6 qt6-base-dev qt6-base-dev-tools qt6-l10n-tools qt6-tools-dev-tools \
             qt6-multimedia-dev libqt6svg6 qt6-qpa-plugins libqt6sql6-sqlite libssl-dev \
-            libheif-dev libheif-plugin-libde265 ffmpeg dpkg-dev
+            libheif-dev libheif-plugin-libde265 ffmpeg dpkg-dev \
+            gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav
 
       - name: Build, test, make the DEB
         run: ./packaging/build-deb.sh
@@ -96,6 +97,10 @@ jobs:
           pip install playwright pillow
           python -m playwright install --with-deps chromium
           python packaging/smoke-test-wasm.py build/wasm build/wasm-screenshot.png
+          # the screenshot also in the log (base64 PNG), for diagnosis
+          echo "::group::Screenshot (base64)"
+          base64 -w0 build/wasm-screenshot.png; echo
+          echo "::endgroup::"
 
       - uses: actions/upload-artifact@v4
         with:

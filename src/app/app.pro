@@ -24,9 +24,9 @@ wasm {
     # transfers run in web workers and wait there for the network (synchronous XMLHttpRequest,
     # see core/network/httpsession_wasm.cpp). The web server must send the headers for
     # cross-origin isolation (packaging/nginx-pearphotos.conf).
-    QTPLUGIN += qsqlite
     QMAKE_WASM_PTHREAD_POOL_SIZE = 8
-    QMAKE_LFLAGS += -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB -lidbfs.js \
+    # the memory must be able to grow (large photos); Emscripten notes that this costs some speed with threads
+    QMAKE_LFLAGS += -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB -Wno-pthreads-mem-growth -lidbfs.js \
                     --pre-js $$shell_quote($$ROOT/packaging/wasm/pearphotos-pre.js)
     OTHER_FILES += $$ROOT/packaging/wasm/pearphotos-pre.js
 } else {

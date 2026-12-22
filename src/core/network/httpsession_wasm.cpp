@@ -21,7 +21,7 @@ EM_JS(int, pearphotos_xhr_send,
       (const char *method, const char *url, const char *headers, const unsigned char *body, int bodyLength,
        int timeoutMs),
       {
-          var answer = {status : 0, headers : '', body : new Uint8Array(0), error : ''};
+          var answer = {status : 0, headers : "", body : new Uint8Array(0), error : ""};
           globalThis.pearphotosAnswer = answer;
           var inWorker = typeof window === 'undefined';
           var request = new XMLHttpRequest();
@@ -48,11 +48,11 @@ EM_JS(int, pearphotos_xhr_send,
               return 0;
           }
           answer.status = request.status;
-          answer.headers = request.getAllResponseHeaders() || '';
+          answer.headers = request.getAllResponseHeaders() || "";
           if (inWorker) {
               answer.body = new Uint8Array(request.response || new ArrayBuffer(0));
           } else {
-              var text = request.responseText || '';
+              var text = request.responseText || "";
               var bytes = new Uint8Array(text.length);
               for (var j = 0; j < text.length; ++j)
                   bytes[j] = text.charCodeAt(j) & 0xff;
