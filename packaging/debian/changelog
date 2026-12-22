@@ -1,3 +1,10 @@
+pearphotos (1.0.4) unstable; urgency=medium
+
+  * Progress of reading in the status line; a click on it shows the
+    activity log (every request to the servers with result and duration).
+
+ -- Peter Altenbernd <peter.altenbernd@h-da.de>  Tue, 22 Dec 2026 21:00:00 +0100
+
 pearphotos (1.0.3) unstable; urgency=medium
 
   * Web version: SQLite with its own locking among the threads (readers no

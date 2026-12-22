@@ -9,6 +9,8 @@
 // Downloads are fetched in pieces (HTTP range requests), so even a large video never has to
 // be held in memory as a whole.
 #include "httpsession.h"
+#include "activitylog.h"
+#include <QFileInfo>
 #include <QCoreApplication>
 #include <emscripten.h>
 
@@ -127,10 +129,26 @@ bool hasHeader(const QHash<QByteArray, QByteArray> &headers, const QByteArray &n
 
 } // namespace
 
+namespace {
+
+// Notes the result of a request in the activity log and hands the response on.
+HttpResponse logged(int activity, const HttpResponse &response, qint64 bytes = -1)
+{
+    QString result = response.status == 0 ? response.errorString : QString::number(response.status);
+    const qint64 size = bytes >= 0 ? bytes : response.body.size();
+    if (response.status != 0 && size > 0)
+        result += QStringLiteral(" · ") + ActivityLog::size(size);
+    ActivityLog::end(activity, result);
+    return response;
+}
+
+} // namespace
+
 // Sends a request and waits for the answer.
 HttpResponse HttpSession::send(const QByteArray &method, const QUrl &url, const QHash<QByteArray, QByteArray> &headers,
                                const QByteArray &body, int timeoutMs)
 {
+    const int activity = ActivityLog::begin(ActivityLog::describe(method, url.path()));
     QByteArray lines;
     // Nextcloud then leaves out "WWW-Authenticate: Basic": the browser must not show a login window
     lines += "X-Requested-With: XMLHttpRequest\n";
@@ -161,36 +179,38 @@ HttpResponse HttpSession::send(const QByteArray &method, const QUrl &url, const 
     } else {
         pearphotos_xhr_take_body(nullptr);
     }
-    return response;
+    return logged(activity, response);
 }
 
 // Sends the content of a file as request body (read as a whole: the browser needs it in one piece).
 HttpResponse HttpSession::sendFile(const QByteArray &method, const QUrl &url,
                                    const QHash<QByteArray, QByteArray> &headers, const QString &filePath, int)
 {
+    const int activity = ActivityLog::begin(ActivityLog::describe(method, url.path()));
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly)) {
         HttpResponse response;
         response.errorString = tr("The file %1 cannot be read.").arg(filePath);
-        return response;
+        return logged(activity, response);
     }
     const QByteArray data = file.readAll();
     file.close();
     emit progress(0, data.size());
     const HttpResponse response = send(method, url, headers, data, 0); // no time limit: it may be a large video
     emit progress(data.size(), data.size());
-    return response;
+    return logged(activity, response);
 }
 
 // Downloads url into filePath, piece by piece.
 HttpResponse HttpSession::download(const QUrl &url, const QHash<QByteArray, QByteArray> &headers,
                                    const QString &filePath, int idleTimeoutMs)
 {
+    const int activity = ActivityLog::begin(ActivityLog::describe(QByteArrayLiteral("GET"), url.path()));
     QFile file(filePath);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
         HttpResponse response;
         response.errorString = tr("The file %1 cannot be written.").arg(filePath);
-        return response;
+        return logged(activity, response, QFileInfo(filePath).size());
     }
     const bool inPieces = !hasHeader(headers, "range"); // otherwise the caller wants a range of its own
     qint64 offset = 0;
@@ -224,5 +244,5 @@ HttpResponse HttpSession::download(const QUrl &url, const QHash<QByteArray, QByt
         if (response.isSuccess())
             response.errorString = tr("The file %1 cannot be written.").arg(filePath);
     }
-    return response;
+    return logged(activity, response, QFileInfo(filePath).size());
 }

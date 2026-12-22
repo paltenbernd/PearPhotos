@@ -1,6 +1,7 @@
 # The sources of the window (shared with the GUI tests).
 INCLUDEPATH += $$PWD
 HEADERS += \
+    $$PWD/activitydialog.h \
     $$PWD/griddelegates.h \
     $$PWD/gridmodels.h \
     $$PWD/libraryview.h \
@@ -15,6 +16,7 @@ HEADERS += \
     $$PWD/webfilepicker.h
 
 SOURCES += \
+    $$PWD/activitydialog.cpp \
     $$PWD/griddelegates.cpp \
     $$PWD/gridmodels.cpp \
     $$PWD/libraryview.cpp \

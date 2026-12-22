@@ -26,6 +26,7 @@ HEADERS += \
     model/duplicates.h \
     model/duplicatescan.h \
     model/mediaitem.h \
+    network/activitylog.h \
     network/httpsession.h \
     network/loginflow.h \
     network/webdavclient.h \
@@ -58,6 +59,7 @@ SOURCES += \
     model/duplicates.cpp \
     model/duplicatescan.cpp \
     model/mediaitem.cpp \
+    network/activitylog.cpp \
     network/httpsession.cpp \
     web/webplatform.cpp \
     network/loginflow.cpp \

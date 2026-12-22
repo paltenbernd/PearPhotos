@@ -1,5 +1,6 @@
 #include "sidebar.h"
 #include "gridmodels.h"
+#include <QEvent>
 #include <QApplication>
 #include <QDragEnterEvent>
 #include <QLocale>
@@ -292,6 +293,9 @@ Sidebar::Sidebar(QWidget *parent)
 
     m_status->setWordWrap(true);
     m_status->setForegroundRole(QPalette::PlaceholderText);
+    m_status->setCursor(Qt::PointingHandCursor);
+    m_status->setToolTip(tr("Click: what is going on"));
+    m_status->installEventFilter(this);
     m_cancelButton->setIcon(Theme::icon(Theme::Glyph::Close, Theme::secondaryText(), 16));
     setupBottomButton(*m_cancelButton, tr("Stop after the current item"));
     m_cancelButton->setVisible(false);
@@ -420,11 +424,21 @@ void Sidebar::onFilesDropped(const QStringList &files, int row)
         emit filesDropped(files, entry.filter.accountId, entry.filter.folder);
 }
 
+// Clicks on the status line open the activity log.
+bool Sidebar::eventFilter(QObject *watched, QEvent *event)
+{
+    if (watched == m_status.get() && event->type() == QEvent::MouseButtonRelease) {
+        emit statusClicked();
+        return true;
+    }
+    return QWidget::eventFilter(watched, event);
+}
+
 // The text at the bottom.
 void Sidebar::setStatus(const QString &text, const QString &detail, bool error)
 {
     m_status->setText(text);
-    m_status->setToolTip(detail);
+    m_status->setToolTip(detail.isEmpty() ? tr("Click: what is going on") : detail);
     QPalette pal = m_status->palette();
     pal.setColor(QPalette::PlaceholderText, error ? QColor(0xD7, 0x3A, 0x2F) : Theme::secondaryText());
     m_status->setPalette(pal);

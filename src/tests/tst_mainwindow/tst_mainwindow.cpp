@@ -4,6 +4,7 @@
 #include "theme.h"
 #include "viewerpage.h"
 #include "gpsblock.h"
+#include "network/activitylog.h"
 #include "media/exif.h"
 #include "propertiesdialog.h"
 #include "slideshow.h"
@@ -76,6 +77,8 @@ private slots:
     // returns at once and the answer does the work - delete (No: nothing, Yes: deleted), change the
     // date (all media moved by the same amount), slide show.
     void dialogsDoNotBlock();
+    // A click on the status line shows what is going on (activity log), without blocking.
+    void statusLineShowsActivity();
     void cleanup();
     // Without accounts the settings page is shown (inside the window).
     void startsWithSettingsWithoutAccounts();
@@ -994,6 +997,32 @@ void TestMainWindow::dialogsDoNotBlock()
     QVERIFY(window.isSlideshowShown());
     QTest::keyClick(&window.slideshow(), Qt::Key_Escape);
     QVERIFY(!window.isSlideshowShown());
+}
+
+// Activity log from the status line.
+void TestMainWindow::statusLineShowsActivity()
+{
+    ActivityLog::clear();
+    ActivityLog::note(QStringLiteral("PROPFIND /Peter Fairphone"));
+    MainWindow window(m_dir->path(), false);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    QLabel *status = nullptr;
+    const QList<QLabel *> labels = window.findChildren<QLabel *>();
+    for (QLabel *label : labels) {
+        if (label->cursor().shape() == Qt::PointingHandCursor && label->wordWrap())
+            status = label;
+    }
+    QVERIFY(status);
+    QVERIFY(!window.hasActivity());
+    QTest::mouseClick(status, Qt::LeftButton);
+    QVERIFY(window.hasActivity());
+    QTRY_VERIFY(window.activity().isVisible());
+    QVERIFY(window.activity().text().contains(QStringLiteral("PROPFIND /Peter Fairphone")));
+    const int id = ActivityLog::begin(QStringLiteral("GET /big.mov"));
+    QTRY_VERIFY(window.activity().text().contains(QStringLiteral("GET /big.mov  ...")));
+    ActivityLog::end(id, QStringLiteral("200"));
+    QTRY_VERIFY(window.activity().text().contains(QStringLiteral("GET /big.mov  -> 200")));
 }
 
 #include "tst_mainwindow.moc"

@@ -53,6 +53,8 @@ signals:
     void started();
     // An account is being read.
     void accountStarted(const QString &accountName);
+    // Progress while a Nextcloud account is read: folders read so far and the files in them.
+    void accountProgress(const QString &accountName, int folders, int files);
     // The refresh ended; errors has one line per account that failed.
     void finished(const QStringList &errors);
     // The index changed.

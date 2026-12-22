@@ -115,10 +115,27 @@ bool LibraryScanner::scanNextcloud(const Account &account, QList<MediaItem> &ite
 {
     WebDavClient &dav = m_connections->dav(account);
     QList<DavEntry> files;
+    int folders = 0;
     for (const PhotoFolder &folder : account.folders) {
-        if (!dav.listRecursive(folder.remotePath, files)) {
-            error = dav.errorString();
-            return false;
+        // folder by folder (as WebDavClient::listRecursive), with progress for the status line
+        QStringList queue{Account::normalizePath(folder.remotePath)};
+        while (!queue.isEmpty()) {
+            if (QThread::currentThread()->isInterruptionRequested()) {
+                error = QCoreApplication::translate("LibraryScanner", "Stopped.");
+                return false;
+            }
+            QList<DavEntry> entries;
+            if (!dav.list(queue.takeFirst(), entries)) {
+                error = dav.errorString();
+                return false;
+            }
+            for (const DavEntry &entry : std::as_const(entries)) {
+                if (!entry.isDirectory)
+                    files.append(entry);
+                else if (!entry.name().startsWith(QLatin1Char('.')))
+                    queue.append(entry.path);
+            }
+            emit accountProgress(account.name, ++folders, int(files.size()));
         }
     }
     // what the server knows of the photos (Nextcloud 28 or newer): for the search for more duplicates

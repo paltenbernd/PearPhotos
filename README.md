@@ -406,6 +406,10 @@ Unterschiede zur Desktop-Version:
   **Export:** Jede Datei kommt als Download; der Browser fragt eventuell, ob die Seite mehrere Dateien
   herunterladen darf.
 - Es gibt kein „Beenden“ und keine Einzelinstanz: Jeder Tab ist unabhängig. Das Fenster füllt die Seite.
+- **Was gerade passiert:** Beim Lesen zeigt die Statuszeile unten links, wie viele Ordner und Dateien
+  schon gelesen sind. Ein Klick auf die Statuszeile öffnet ein Protokoll aller Anfragen an die Server,
+  mit Ergebnis und Dauer, und laufende Anfragen mit ihrer Wartezeit. Das gilt auch am Desktop. Im
+  Browser stehen fehlgeschlagene Anfragen zusätzlich in der Konsole (F12).
 - Fragen und Dialoge blockieren nicht. Das gilt auch am Desktop, denn es ist derselbe Code.
 
 ### Technik

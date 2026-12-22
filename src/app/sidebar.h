@@ -168,6 +168,12 @@ signals:
     void cancelRequested();
     // "Search for More Duplicates" in the context menu of "Duplicates".
     void moreDuplicatesRequested();
+    // The status line was clicked: show what is going on (activity log).
+    void statusClicked();
+
+protected:
+    // Clicks on the status line.
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private slots:
     // The context menu of a row ("Duplicates": search for more).

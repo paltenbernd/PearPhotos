@@ -3,6 +3,7 @@
 
 #include "gridmodels.h"
 #include "libraryview.h"
+#include "activitydialog.h"
 #include "propertiesdialog.h"
 #include "redatedialog.h"
 #include "settingspage.h"
@@ -83,6 +84,8 @@ public:
     bool hasRedateDialog() const;
     RedateDialog &redateDialog();
     bool hasSlideshowDialog() const;
+    bool hasActivity() const;
+    ActivityDialog &activity();
     SlideshowDialog &slideshowDialog();
 
 public slots:
@@ -155,6 +158,10 @@ private slots:
     // Library scan.
     void onScanStarted();
     void onScanAccount(const QString &accountName);
+    // Progress while an account is read (folders and files so far).
+    void onScanProgress(const QString &accountName, int folders, int files);
+    // A click on the status line: shows what is going on.
+    void showActivity();
     void onScanFinished(const QStringList &errors);
     // Transfers.
     void onTransferStarted(const QString &text);
@@ -306,6 +313,7 @@ private:
     Question m_pendingQuestion = Question::None;
     QList<qint64> m_questionIds;
     std::unique_ptr<QMessageBox> m_message;
+    std::unique_ptr<ActivityDialog> m_activity;
     std::unique_ptr<SlideshowDialog> m_slideshowDialog;
     std::unique_ptr<RedateDialog> m_redateDialog;
     QList<MediaItem> m_redateItems;

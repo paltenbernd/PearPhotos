@@ -1,4 +1,6 @@
 #include "httpsession.h"
+#include "activitylog.h"
+#include <QFileInfo>
 #include <QNetworkCookie>
 #include <QNetworkRequest>
 #include <QThread>
@@ -115,10 +117,26 @@ QNetworkRequest HttpSession::makeRequest(const QUrl &url, const QHash<QByteArray
     return request;
 }
 
+namespace {
+
+// Notes the result of a request in the activity log and hands the response on.
+HttpResponse logged(int activity, const HttpResponse &response, qint64 bytes = -1)
+{
+    QString result = response.status == 0 ? response.errorString : QString::number(response.status);
+    const qint64 size = bytes >= 0 ? bytes : response.body.size();
+    if (response.status != 0 && size > 0)
+        result += QStringLiteral(" · ") + ActivityLog::size(size);
+    ActivityLog::end(activity, result);
+    return response;
+}
+
+} // namespace
+
 // Sends a request and waits for the answer.
 HttpResponse HttpSession::send(const QByteArray &method, const QUrl &url, const QHash<QByteArray, QByteArray> &headers,
                                const QByteArray &body, int timeoutMs)
 {
+    const int activity = ActivityLog::begin(ActivityLog::describe(method, url.path()));
     ReplyPointer reply(m_network->sendCustomRequest(makeRequest(url, headers), method, body));
     HttpResponse response = finish(*reply, timeoutMs, false);
     if (response.status == 0 && reply->error() == QNetworkReply::RemoteHostClosedError
@@ -128,7 +146,7 @@ HttpResponse HttpSession::send(const QByteArray &method, const QUrl &url, const 
         response = finish(*reply, timeoutMs, false);
     }
     response.body = reply->readAll();
-    return response;
+    return logged(activity, response);
 }
 
 // Sends the content of a file as request body.
@@ -136,11 +154,12 @@ HttpResponse HttpSession::sendFile(const QByteArray &method, const QUrl &url,
                                    const QHash<QByteArray, QByteArray> &headers, const QString &filePath,
                                    int idleTimeoutMs)
 {
+    const int activity = ActivityLog::begin(ActivityLog::describe(method, url.path()));
     auto file = std::make_unique<QFile>(filePath);
     if (!file->open(QIODevice::ReadOnly)) {
         HttpResponse response;
         response.errorString = tr("The file %1 cannot be read.").arg(filePath);
-        return response;
+        return logged(activity, response);
     }
     QNetworkRequest request = makeRequest(url, headers);
     request.setHeader(QNetworkRequest::ContentLengthHeader, file->size());
@@ -149,19 +168,20 @@ HttpResponse HttpSession::sendFile(const QByteArray &method, const QUrl &url,
     HttpResponse response = finish(*reply, idleTimeoutMs, true);
     response.body = reply->readAll();
     reply.reset();
-    return response;
+    return logged(activity, response);
 }
 
 // Downloads url into filePath.
 HttpResponse HttpSession::download(const QUrl &url, const QHash<QByteArray, QByteArray> &headers,
                                    const QString &filePath, int idleTimeoutMs)
 {
+    const int activity = ActivityLog::begin(ActivityLog::describe(QByteArrayLiteral("GET"), url.path()));
     m_downloadFile = std::make_unique<QFile>(filePath);
     if (!m_downloadFile->open(QIODevice::WriteOnly | QIODevice::Truncate)) {
         m_downloadFile.reset();
         HttpResponse response;
         response.errorString = tr("The file %1 cannot be written.").arg(filePath);
-        return response;
+        return logged(activity, response, QFileInfo(filePath).size());
     }
     ReplyPointer reply(m_network->sendCustomRequest(makeRequest(url, headers), "GET"));
     connect(reply.get(), &QNetworkReply::readyRead, this, &HttpSession::onReadyRead);
@@ -177,7 +197,7 @@ HttpResponse HttpSession::download(const QUrl &url, const QHash<QByteArray, QByt
             response.errorString = tr("The file %1 cannot be written.").arg(filePath);
     }
     m_downloadFile.reset();
-    return response;
+    return logged(activity, response, QFileInfo(filePath).size());
 }
 
 // Waits for the reply (with timeout) and collects status and headers.

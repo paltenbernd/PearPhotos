@@ -37,6 +37,34 @@
     </message>
 </context>
 <context>
+    <name>ActivityDialog</name>
+    <message>
+        <location filename="../src/app/activitydialog.cpp" line="17" />
+        <source>Copy</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../src/app/activitydialog.cpp" line="19" />
+        <source>What Is Going On</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../src/app/activitydialog.cpp" line="56" />
+        <source>running for %1 s</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../src/app/activitydialog.cpp" line="82" />
+        <source>Nothing has been requested from a server yet.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../src/app/activitydialog.cpp" line="83" />
+        <source>Requests to the servers and the progress of reading, newest last. Running now: %1; failed among the shown ones: %2.</source>
+        <translation type="unfinished" />
+    </message>
+</context>
+<context>
     <name>CardsModel</name>
     <message numerus="yes">
         <location filename="../src/app/gridmodels.cpp" line="274" />
@@ -77,26 +105,26 @@
 <context>
     <name>HttpSession</name>
     <message>
-        <location filename="../src/core/network/httpsession.cpp" line="142" />
-        <location filename="../src/core/network/httpsession_wasm.cpp" line="168" />
+        <location filename="../src/core/network/httpsession.cpp" line="161" />
+        <location filename="../src/core/network/httpsession_wasm.cpp" line="193" />
         <source>The file %1 cannot be read.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/network/httpsession.cpp" line="163" />
-        <location filename="../src/core/network/httpsession.cpp" line="177" />
-        <location filename="../src/core/network/httpsession_wasm.cpp" line="186" />
-        <location filename="../src/core/network/httpsession_wasm.cpp" line="219" />
+        <location filename="../src/core/network/httpsession.cpp" line="183" />
+        <location filename="../src/core/network/httpsession.cpp" line="197" />
+        <location filename="../src/core/network/httpsession_wasm.cpp" line="212" />
+        <location filename="../src/core/network/httpsession_wasm.cpp" line="245" />
         <source>The file %1 cannot be written.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/network/httpsession.cpp" line="210" />
+        <location filename="../src/core/network/httpsession.cpp" line="230" />
         <source>The transfer was stopped.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/network/httpsession.cpp" line="211" />
+        <location filename="../src/core/network/httpsession.cpp" line="231" />
         <source>The server did not answer in time.</source>
         <translation type="unfinished" />
     </message>
@@ -211,17 +239,18 @@
 <context>
     <name>LibraryScanner</name>
     <message>
-        <location filename="../src/core/sync/libraryscanner.cpp" line="149" />
+        <location filename="../src/core/sync/libraryscanner.cpp" line="168" />
         <source>The folder %1 does not exist.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/sync/libraryscanner.cpp" line="159" />
+        <location filename="../src/core/sync/libraryscanner.cpp" line="124" />
+        <location filename="../src/core/sync/libraryscanner.cpp" line="178" />
         <source>Stopped.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/sync/libraryscanner.cpp" line="197" />
+        <location filename="../src/core/sync/libraryscanner.cpp" line="216" />
         <source>iCloud is still preparing the photo library for the web. Please try again later.</source>
         <translation type="unfinished" />
     </message>
@@ -420,115 +449,130 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="293" />
+        <location filename="../src/app/mainwindow.cpp" line="295" />
         <source>No account yet</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="435" />
+        <location filename="../src/app/mainwindow.cpp" line="437" />
         <source>%1 (local folder)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="436" />
+        <location filename="../src/app/mainwindow.cpp" line="438" />
         <source>%1 (online) – %2</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="447" />
-        <location filename="../src/app/mainwindow.cpp" line="462" />
-        <location filename="../src/app/mainwindow.cpp" line="493" />
+        <location filename="../src/app/mainwindow.cpp" line="449" />
+        <location filename="../src/app/mainwindow.cpp" line="464" />
+        <location filename="../src/app/mainwindow.cpp" line="495" />
         <location filename="../src/tests/tst_translations/tst_translations.cpp" line="58" />
         <source>Library</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="448" />
-        <location filename="../src/app/mainwindow.cpp" line="494" />
+        <location filename="../src/app/mainwindow.cpp" line="450" />
+        <location filename="../src/app/mainwindow.cpp" line="496" />
         <source>Favorites</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="449" />
-        <location filename="../src/app/mainwindow.cpp" line="495" />
+        <location filename="../src/app/mainwindow.cpp" line="451" />
+        <location filename="../src/app/mainwindow.cpp" line="497" />
         <source>Videos</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="450" />
-        <location filename="../src/app/mainwindow.cpp" line="497" />
+        <location filename="../src/app/mainwindow.cpp" line="452" />
+        <location filename="../src/app/mainwindow.cpp" line="499" />
         <location filename="../src/tests/tst_translations/tst_translations.cpp" line="59" />
         <source>Recently Deleted</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="451" />
-        <location filename="../src/app/mainwindow.cpp" line="496" />
+        <location filename="../src/app/mainwindow.cpp" line="453" />
+        <location filename="../src/app/mainwindow.cpp" line="498" />
         <source>Duplicates</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="474" />
+        <location filename="../src/app/mainwindow.cpp" line="476" />
         <source>Local Nextcloud folder "%1"</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="475" />
+        <location filename="../src/app/mainwindow.cpp" line="477" />
         <source>Nextcloud online "%1": %2</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="477" />
+        <location filename="../src/app/mainwindow.cpp" line="479" />
         <source>(trash bin)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="490" />
+        <location filename="../src/app/mainwindow.cpp" line="492" />
         <source>Photos</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="528" />
+        <location filename="../src/app/mainwindow.cpp" line="530" />
         <source>iCloud Photos</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="555" />
+        <location filename="../src/app/mainwindow.cpp" line="557" />
         <source>Local Nextcloud Folders</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="945" />
+        <location filename="../src/app/mainwindow.cpp" line="947" />
         <source>Refreshing ...</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="952" />
+        <location filename="../src/app/mainwindow.cpp" line="954" />
         <source>Reading %1 ...</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="965" />
+        <location filename="../src/app/mainwindow.cpp" line="961" />
+        <source>Reading %1: %2, %3 ...</source>
+        <translation type="unfinished" />
+    </message>
+    <message numerus="yes">
+        <location filename="../src/app/mainwindow.cpp" line="962" />
+        <source>%n folder(s)</source>
+        <translation><numerusform>%n folder</numerusform><numerusform>%n folders</numerusform></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/app/mainwindow.cpp" line="963" />
+        <source>%n file(s)</source>
+        <translation><numerusform>%n file</numerusform><numerusform>%n files</numerusform></translation>
+    </message>
+    <message>
+        <location filename="../src/app/mainwindow.cpp" line="1000" />
         <source>Updated %1</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="968" />
+        <location filename="../src/app/mainwindow.cpp" line="1003" />
         <source>Not all accounts could be read.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="993" />
+        <location filename="../src/app/mainwindow.cpp" line="1028" />
         <source>%1 of %2: %3</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1008" />
+        <location filename="../src/app/mainwindow.cpp" line="1043" />
         <source>Not everything worked.</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1009" />
+        <location filename="../src/app/mainwindow.cpp" line="1044" />
         <source>%n item(s) could not be processed.</source>
         <translation>
             <numerusform>%n item could not be processed.</numerusform>
@@ -536,17 +580,17 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1019" />
+        <location filename="../src/app/mainwindow.cpp" line="1054" />
         <source>Stopping after the current item ...</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1032" />
+        <location filename="../src/app/mainwindow.cpp" line="1067" />
         <source>Delete</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1033" />
+        <location filename="../src/app/mainwindow.cpp" line="1068" />
         <source>Move %n item(s) to "Recently Deleted"? iCloud keeps deleted items for 30 days, Nextcloud keeps them in its trash bin.</source>
         <translation>
             <numerusform>Move %n item to "Recently Deleted"? iCloud keeps deleted items for 30 days, Nextcloud keeps them in its trash bin.</numerusform>
@@ -554,12 +598,12 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1175" />
+        <location filename="../src/app/mainwindow.cpp" line="1210" />
         <source>Merge</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1176" />
+        <location filename="../src/app/mainwindow.cpp" line="1211" />
         <source>Keep the best copy of %n photo(s) or video(s) and move the other copies to "Recently Deleted"? The best copy is the one with the most pixels, then the one in Nextcloud, then the largest file.</source>
         <translation>
             <numerusform>Keep the best copy of %n photo or video and move the other copies to "Recently Deleted"? The best copy is the one with the most pixels, then the one in Nextcloud, then the largest file.</numerusform>
@@ -567,7 +611,7 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1179" />
+        <location filename="../src/app/mainwindow.cpp" line="1214" />
         <source>%n copy(ies) will be deleted.</source>
         <translation>
             <numerusform>%n copy will be deleted.</numerusform>
@@ -575,12 +619,12 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1203" />
+        <location filename="../src/app/mainwindow.cpp" line="1238" />
         <source>New date and time of %1:</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1204" />
+        <location filename="../src/app/mainwindow.cpp" line="1239" />
         <source>New date and time of the earliest of the %n item(s) (%1). The others are moved by the same amount, so their order stays.</source>
         <translation>
             <numerusform>New date and time of the earliest of the %n item (%1). The others are moved by the same amount, so their order stays.</numerusform>
@@ -588,17 +632,17 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1232" />
+        <location filename="../src/app/mainwindow.cpp" line="1267" />
         <source>Search for More Duplicates</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1236" />
+        <location filename="../src/app/mainwindow.cpp" line="1271" />
         <source>There are not enough photos and videos in Nextcloud to compare.</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1250" />
+        <location filename="../src/app/mainwindow.cpp" line="1285" />
         <source>All %n photo(s) and video(s) in Nextcloud have been examined already. Media added later are examined next time, together with their 50 neighbours on each side.</source>
         <translation>
             <numerusform>The %n photo or video in Nextcloud has been examined already. Media added later are examined next time, together with their 50 neighbours on each side.</numerusform>
@@ -606,7 +650,7 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1263" />
+        <location filename="../src/app/mainwindow.cpp" line="1298" />
         <source>Pear Photos compares the %n photo(s) and video(s) in Nextcloud exactly and pairwise, from the oldest on: 50 at a time, moving on by 10 (media 1-50, 11-60, 21-70 and so on). So copies are found also when their dates differ.</source>
         <translation>
             <numerusform>Pear Photos compares the %n photo or video in Nextcloud exactly and pairwise, from the oldest on: 50 at a time, moving on by 10 (media 1-50, 11-60, 21-70 and so on). So copies are found also when their dates differ.</numerusform>
@@ -614,7 +658,7 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1269" />
+        <location filename="../src/app/mainwindow.cpp" line="1304" />
         <source>%n of them are not examined yet.</source>
         <translation>
             <numerusform>%n of them is not examined yet.</numerusform>
@@ -622,28 +666,28 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1270" />
+        <location filename="../src/app/mainwindow.cpp" line="1305" />
         <source>Up to %1 media are examined. Photos are first told apart by their metadata (time taken, camera, proportions: from the Nextcloud server or the first kilobytes of the file); only suspected pairs are compared by their pictures, loaded once if they are not on this computer. Videos of about the same length are loaded completely. That can take a while.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1276" />
+        <location filename="../src/app/mainwindow.cpp" line="1311" />
         <source>You can go on working and stop the search at any time with the button next to the progress bar. Examined ranges are remembered: next time the search goes on there, and around new media only the 50 media before and after them are examined again. Copies found appear under "Duplicates".</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1279" />
+        <location filename="../src/app/mainwindow.cpp" line="1314" />
         <source>Search</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1312" />
-        <location filename="../src/app/mainwindow.cpp" line="1318" />
+        <location filename="../src/app/mainwindow.cpp" line="1347" />
+        <location filename="../src/app/mainwindow.cpp" line="1353" />
         <source>Compare Selected</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1313" />
+        <location filename="../src/app/mainwindow.cpp" line="1348" />
         <source>None of the %n compared item(s) is a copy of another one.</source>
         <translation>
             <numerusform>None of the %n compared item is a copy of another one.</numerusform>
@@ -651,7 +695,7 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/mainwindow.cpp" line="1319" />
+        <location filename="../src/app/mainwindow.cpp" line="1354" />
         <source>%n copy(ies) found and selected.</source>
         <translation>
             <numerusform>%n copy found and selected.</numerusform>
@@ -659,42 +703,42 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
         </translation>
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1320" />
+        <location filename="../src/app/mainwindow.cpp" line="1355" />
         <source>Of each photo or video the best copy (most pixels, then the one in Nextcloud, then the largest file) stays unselected. Press Delete to move the selected copies to "Recently Deleted".</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1345" />
+        <location filename="../src/app/mainwindow.cpp" line="1380" />
         <source>Export to</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1365" />
+        <location filename="../src/app/mainwindow.cpp" line="1400" />
         <source>Only media in iCloud can be moved to Nextcloud.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1384" />
+        <location filename="../src/app/mainwindow.cpp" line="1419" />
         <source>Import</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1384" />
+        <location filename="../src/app/mainwindow.cpp" line="1419" />
         <source>Please set up a Nextcloud folder in the settings first.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1392" />
+        <location filename="../src/app/mainwindow.cpp" line="1427" />
         <source>Import into</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1422" />
+        <location filename="../src/app/mainwindow.cpp" line="1457" />
         <source>Import Photos and Videos</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/mainwindow.cpp" line="1423" />
+        <location filename="../src/app/mainwindow.cpp" line="1458" />
         <source>Photos and videos (*.jpg *.jpeg *.png *.heic *.heif *.gif *.webp *.tif *.tiff *.dng *.mov *.mp4 *.m4v *.3gp *.avi *.mkv *.webm *.JPG *.JPEG *.PNG *.HEIC *.MOV *.MP4);;All files (*)</source>
         <translation type="unfinished" />
     </message>
@@ -728,8 +772,8 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
     </message>
     <message>
         <location filename="../src/core/media/mediadecoder.cpp" line="215" />
-        <location filename="../src/core/sync/medialoader.cpp" line="510" />
-        <location filename="../src/core/sync/medialoader.cpp" line="548" />
+        <location filename="../src/core/sync/medialoader.cpp" line="512" />
+        <location filename="../src/core/sync/medialoader.cpp" line="550" />
         <source>HEIC pictures cannot be decoded here.</source>
         <translation type="unfinished" />
     </message>
@@ -748,28 +792,28 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
 <context>
     <name>OriginalLoader</name>
     <message>
-        <location filename="../src/core/sync/medialoader.cpp" line="409" />
+        <location filename="../src/core/sync/medialoader.cpp" line="411" />
         <source>The account no longer exists.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/sync/medialoader.cpp" line="413" />
+        <location filename="../src/core/sync/medialoader.cpp" line="415" />
         <source>The file %1 no longer exists.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/sync/medialoader.cpp" line="437" />
+        <location filename="../src/core/sync/medialoader.cpp" line="439" />
         <source>Items in the Nextcloud trash bin can only be shown as a preview.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/sync/medialoader.cpp" line="492" />
-        <location filename="../src/core/sync/medialoader.cpp" line="557" />
+        <location filename="../src/core/sync/medialoader.cpp" line="494" />
+        <location filename="../src/core/sync/medialoader.cpp" line="559" />
         <source>The item no longer exists.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/sync/medialoader.cpp" line="498" />
+        <location filename="../src/core/sync/medialoader.cpp" line="500" />
         <source>not determined: the video is only online and very large</source>
         <translation type="unfinished" />
     </message>
@@ -1219,42 +1263,48 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="296" />
+        <location filename="../src/app/sidebar.cpp" line="297" />
+        <location filename="../src/app/sidebar.cpp" line="441" />
+        <source>Click: what is going on</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../src/app/sidebar.cpp" line="300" />
         <source>Stop after the current item</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="306" />
+        <location filename="../src/app/sidebar.cpp" line="310" />
         <source>Smaller (Ctrl+-)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="308" />
+        <location filename="../src/app/sidebar.cpp" line="312" />
         <source>Larger (Ctrl++)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="312" />
+        <location filename="../src/app/sidebar.cpp" line="316" />
         <source>Refresh now and load missing previews again (F5)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="314" />
+        <location filename="../src/app/sidebar.cpp" line="318" />
         <source>Accounts and Settings</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="460" />
+        <location filename="../src/app/sidebar.cpp" line="474" />
         <source>Undo (Ctrl+Z): nothing to undo</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="461" />
+        <location filename="../src/app/sidebar.cpp" line="475" />
         <source>Undo: %1 (Ctrl+Z)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="471" />
+        <location filename="../src/app/sidebar.cpp" line="485" />
         <source>Search for More Duplicates (slow) ...</source>
         <translation type="unfinished" />
     </message>
@@ -1262,7 +1312,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
 <context>
     <name>SidebarModel</name>
     <message numerus="yes">
-        <location filename="../src/app/sidebar.cpp" line="82" />
+        <location filename="../src/app/sidebar.cpp" line="83" />
         <source>%n photo(s) and video(s)</source>
         <translation>
             <numerusform>%n photo or video</numerusform>
@@ -1270,7 +1320,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="84" />
+        <location filename="../src/app/sidebar.cpp" line="85" />
         <source>%1 (size of the originals)</source>
         <translation type="unfinished" />
     </message>
@@ -1394,18 +1444,18 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
 <context>
     <name>TransferEngine</name>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="415" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="417" />
         <source>Nothing was moved.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="415" />
-        <location filename="../src/core/transfer/transferengine.cpp" line="971" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="417" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="973" />
         <source>The target is no Nextcloud folder.</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="418" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="420" />
         <source>Moving %n item(s) to %1 ...</source>
         <translation>
             <numerusform>Moving %n item to %1 ...</numerusform>
@@ -1413,7 +1463,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="455" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="457" />
         <source>%n item(s) moved.</source>
         <translation>
             <numerusform>%n item moved.</numerusform>
@@ -1421,43 +1471,43 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="462" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="464" />
         <source>Items in "Recently Deleted" cannot be moved. Restore them first.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="285" />
-        <location filename="../src/core/transfer/transferengine.cpp" line="467" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="287" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="469" />
         <source>The account of the item no longer exists.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="235" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="237" />
         <source>Undo: %1 ...</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="276" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="278" />
         <source>Undone: %1</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="292" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="294" />
         <source>The file is no longer in the trash.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="297" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="299" />
         <source>The file cannot be put back to %1.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="325" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="327" />
         <source>The file is no longer in the Nextcloud trash bin.</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="452" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="454" />
         <source>Move %n item(s) to Nextcloud</source>
         <translation>
             <numerusform>Move %n item to Nextcloud</numerusform>
@@ -1465,68 +1515,68 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="494" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="496" />
         <source>Copied, but the original could not be deleted: %1</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="624" />
-        <location filename="../src/core/transfer/transferengine.cpp" line="670" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="626" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="672" />
         <source>The file %1 no longer exists.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="630" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="632" />
         <source>The file cannot be moved to %1.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="674" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="676" />
         <source>Items in the Nextcloud trash bin cannot be copied. Restore them first.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="711" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="713" />
         <source>Videos are converted to MP4 with ffmpeg, which is not installed.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="722" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="724" />
         <source>Converting %1 to MP4 ...</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="764" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="766" />
         <source>The local folder %1 does not exist.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="780" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="782" />
         <source>The file cannot be written into the local folder %1.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="787" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="789" />
         <source>The file %1 was not written completely.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="839" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="841" />
         <source>The upload of %1 could not be confirmed by the server.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="949" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="951" />
         <source>The file could not be moved to the trash.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="971" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="973" />
         <source>Nothing was imported.</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="989" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="991" />
         <source>Importing %n item(s) ...</source>
         <translation>
             <numerusform>Importing %n item ...</numerusform>
@@ -1534,12 +1584,12 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1008" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1010" />
         <source>No photos or videos were found.</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1011" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1013" />
         <source>Import %n item(s)</source>
         <translation>
             <numerusform>Import %n item</numerusform>
@@ -1547,7 +1597,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1014" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1016" />
         <source>%n item(s) imported.</source>
         <translation>
             <numerusform>%n item imported.</numerusform>
@@ -1555,7 +1605,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1035" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1037" />
         <source>Exporting %n item(s) ...</source>
         <translation>
             <numerusform>Exporting %n item ...</numerusform>
@@ -1563,7 +1613,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1052" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1054" />
         <source>%n item(s) exported.</source>
         <translation>
             <numerusform>%n item exported.</numerusform>
@@ -1571,7 +1621,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1061" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1063" />
         <source>Comparing %n item(s) ...</source>
         <translation>
             <numerusform>Comparing %n item ...</numerusform>
@@ -1579,12 +1629,12 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1070" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1072" />
         <source>Comparison cancelled.</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1128" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1130" />
         <source>No duplicates among %n item(s).</source>
         <translation>
             <numerusform>No duplicates among %n item.</numerusform>
@@ -1592,7 +1642,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1129" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1131" />
         <source>%n duplicate(s) found.</source>
         <translation>
             <numerusform>%n duplicate found.</numerusform>
@@ -1600,27 +1650,27 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1165" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1167" />
         <source>Searching for more duplicates ...</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1172" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1174" />
         <source>Media %1-%2 of %3: %4</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1296" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1298" />
         <source>The progress of the search could not be stored in the index (the database was busy); these media are examined again next time.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1445" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1447" />
         <source>(skipped by the search from now on, until the file changes)</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1457" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1459" />
         <source>%n files in a row could not be loaded: the server seems not to be reachable. The search stops and goes on there next time.</source>
         <translation>
             <numerusform>%n file in a row could not be loaded: the server seems not to be reachable. The search stops and goes on there next time.</numerusform>
@@ -1628,7 +1678,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1471" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1473" />
         <source>Search for duplicates stopped, %n more pair(s) found. Next time it goes on where it stopped.</source>
         <translation>
             <numerusform>Search for duplicates stopped, %n more pair found. Next time it goes on where it stopped.</numerusform>
@@ -1636,12 +1686,12 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1474" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1476" />
         <source>Search for duplicates finished: no more duplicates found.</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1476" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1478" />
         <source>Search for duplicates finished: %n more pair(s) found, see "Duplicates".</source>
         <translation>
             <numerusform>Search for duplicates finished: %n more pair found, see "Duplicates".</numerusform>
@@ -1649,22 +1699,22 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1484" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1486" />
         <source>%1 of %2 media are examined.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1528" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1530" />
         <source>The picture cannot be read.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1576" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1578" />
         <source>The file cannot be written into %1.</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1589" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1591" />
         <source>Deleting %n item(s) ...</source>
         <translation>
             <numerusform>Deleting %n item ...</numerusform>
@@ -1672,7 +1722,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1614" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1616" />
         <source>Delete %n item(s)</source>
         <translation>
             <numerusform>Delete %n item</numerusform>
@@ -1680,7 +1730,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1617" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1619" />
         <source>%n item(s) moved to Recently Deleted.</source>
         <translation>
             <numerusform>%n item moved to Recently Deleted.</numerusform>
@@ -1688,7 +1738,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1625" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1627" />
         <source>Restoring %n item(s) ...</source>
         <translation>
             <numerusform>Restoring %n item ...</numerusform>
@@ -1696,7 +1746,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1642" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1644" />
         <source>%n item(s) restored.</source>
         <translation>
             <numerusform>%n item restored.</numerusform>
@@ -1704,7 +1754,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1683" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1685" />
         <source>Changing the date of %n item(s) ...</source>
         <translation>
             <numerusform>Changing the date of %n item ...</numerusform>
@@ -1712,7 +1762,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1704" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1706" />
         <source>Change the date of %n item(s)</source>
         <translation>
             <numerusform>Change the date of %n item</numerusform>
@@ -1720,7 +1770,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1707" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1709" />
         <source>Date changed for %n item(s).</source>
         <translation>
             <numerusform>Date changed for %n item.</numerusform>
@@ -1728,22 +1778,22 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1715" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1717" />
         <source>Only media in Nextcloud can get another date.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1719" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1721" />
         <source>Items in the trash bin cannot be changed. Restore them first.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/transfer/transferengine.cpp" line="1738" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1740" />
         <source>The file time of %1 cannot be changed.</source>
         <translation type="unfinished" />
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1801" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1803" />
         <source>Mark %n item(s) as favorite</source>
         <translation>
             <numerusform>Mark %n item as favorite</numerusform>
@@ -1751,7 +1801,7 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/core/transfer/transferengine.cpp" line="1802" />
+        <location filename="../src/core/transfer/transferengine.cpp" line="1804" />
         <source>Remove %n favorite(s)</source>
         <translation>
             <numerusform>Remove %n favorite</numerusform>

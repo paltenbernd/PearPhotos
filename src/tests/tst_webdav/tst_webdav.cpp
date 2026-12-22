@@ -1,4 +1,6 @@
 #include "fakecloud.h"
+#include "network/activitylog.h"
+#include "network/httpsession.h"
 #include "network/loginflow.h"
 #include "network/webdavclient.h"
 #include <QTimeZone>
@@ -19,6 +21,9 @@ private slots:
     void parsesMultistatusBehindProxy();
     // The poll address of the login flow is moved to the proxy when the server names another host.
     void rebasesLoginPoll();
+    // The activity log: requests in readable form (path inside the files of the user, no server, no
+    // query), running entries until they end, with result and duration.
+    void logsActivity();
     // The user id of a login (e.g. by e-mail address) is asked for.
     void fetchesUserId();
     // Listing a folder and all sub-folders; hidden folders are skipped.
@@ -265,6 +270,43 @@ void TestWebDav::rebasesLoginPoll()
                                 QStringLiteral("https://cloud.example.org")),
              QStringLiteral("https://cloud.example.org/login/v2/poll"));
     QCOMPARE(LoginFlow::rebased(QString(), proxy), QString());
+}
+
+// Activity log.
+void TestWebDav::logsActivity()
+{
+    ActivityLog::clear();
+    QCOMPARE(ActivityLog::describe("PROPFIND", QStringLiteral("/pearphotos/nextcloud/remote.php/dav/files/anna/Peter%20Fairphone/2024")),
+             QStringLiteral("PROPFIND /Peter Fairphone/2024"));
+    QCOMPARE(ActivityLog::describe("GET", QStringLiteral("/nextcloud/index.php/core/preview")),
+             QStringLiteral("GET /core/preview"));
+    const int id = ActivityLog::begin(QStringLiteral("PROPFIND /Photos"));
+    QCOMPARE(ActivityLog::entries().size(), 1);
+    QVERIFY(ActivityLog::entries().first().running);
+    ActivityLog::end(id, QStringLiteral("207 · 3 KB"));
+    QVERIFY(!ActivityLog::entries().first().running);
+    QCOMPARE(ActivityLog::entries().first().result, QStringLiteral("207 · 3 KB"));
+    QVERIFY(ActivityLog::entries().first().durationMs >= 0);
+    ActivityLog::note(QStringLiteral("step"));
+    QCOMPARE(ActivityLog::entries().size(), 2);
+    for (int i = 0; i < 1000; ++i)
+        ActivityLog::note(QStringLiteral("x"));
+    QVERIFY(ActivityLog::entries().size() <= 400); // only the latest
+    const int pending = ActivityLog::begin(QStringLiteral("GET /big.mov"));
+    for (int i = 0; i < 1000; ++i)
+        ActivityLog::note(QStringLiteral("y"));
+    bool kept = false; // a running request is never dropped
+    for (const ActivityLog::Entry &entry : ActivityLog::entries())
+        kept = kept || entry.id == pending;
+    QVERIFY(kept);
+    // real requests are logged by HttpSession
+    ActivityLog::clear();
+    HttpSession session;
+    session.send("GET", QUrl(QStringLiteral("http://127.0.0.1:9/remote.php/dav/files/anna/x.jpg")), {}, QByteArray(), 3000);
+    QCOMPARE(ActivityLog::entries().size(), 1);
+    QCOMPARE(ActivityLog::entries().first().what, QStringLiteral("GET /x.jpg"));
+    QVERIFY(!ActivityLog::entries().first().running);
+    QVERIFY(!ActivityLog::entries().first().result.isEmpty()); // the error
 }
 
 QTEST_GUILESS_MAIN(TestWebDav)

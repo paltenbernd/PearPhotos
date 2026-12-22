@@ -144,6 +144,8 @@ MainWindow::MainWindow(const QString &dataDirectory, bool useKeyring, QWidget *p
     connect(this, &MainWindow::refreshRequested, m_scanner.get(), &LibraryScanner::refresh);
     connect(m_scanner.get(), &LibraryScanner::started, this, &MainWindow::onScanStarted);
     connect(m_scanner.get(), &LibraryScanner::accountStarted, this, &MainWindow::onScanAccount);
+    connect(m_scanner.get(), &LibraryScanner::accountProgress, this, &MainWindow::onScanProgress);
+    connect(m_sidebar.get(), &Sidebar::statusClicked, this, &MainWindow::showActivity);
     connect(m_scanner.get(), &LibraryScanner::finished, this, &MainWindow::onScanFinished);
     connect(m_scanner.get(), &LibraryScanner::libraryChanged, this, &MainWindow::scheduleReload);
 
@@ -950,6 +952,39 @@ void MainWindow::onScanAccount(const QString &accountName)
 {
     if (!m_transferring)
         m_sidebar->setStatus(tr("Reading %1 ...").arg(accountName), QString(), false);
+}
+
+// Progress while an account is read.
+void MainWindow::onScanProgress(const QString &accountName, int folders, int files)
+{
+    if (!m_transferring)
+        m_sidebar->setStatus(tr("Reading %1: %2, %3 ...")
+                                 .arg(accountName, tr("%n folder(s)", nullptr, folders),
+                                      tr("%n file(s)", nullptr, files)),
+                             QString(), false);
+}
+
+// Shows what is going on (activity log).
+void MainWindow::showActivity()
+{
+    if (!m_activity)
+        m_activity = std::make_unique<ActivityDialog>(this);
+    m_activity->refresh();
+    m_activity->show();
+    m_activity->raise();
+    m_activity->activateWindow();
+}
+
+// Whether the activity log was opened.
+bool MainWindow::hasActivity() const
+{
+    return bool(m_activity);
+}
+
+// The activity log.
+ActivityDialog &MainWindow::activity()
+{
+    return *m_activity;
 }
 
 // The refresh ended.
