@@ -933,7 +933,7 @@ Füge in den Einstellungen (Zahnrad unter der Seitenleiste) ein Konto hinzu oder
     </message>
     <message>
         <location filename="../src/app/settingspage.cpp" line="150" />
-        <location filename="../src/app/settingspage.cpp" line="550" />
+        <location filename="../src/app/settingspage.cpp" line="558" />
         <source>Remove Account</source>
         <translation>Konto entfernen</translation>
     </message>
@@ -990,130 +990,137 @@ Füge in den Einstellungen (Zahnrad unter der Seitenleiste) ein Konto hinzu oder
         <translation>Fotos</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="234" />
+        <location filename="../src/app/settingspage.cpp" line="242" />
         <source> min</source>
         <translation> Min.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="837" />
+        <location filename="../src/app/settingspage.cpp" line="845" />
         <source>Choose a folder of "%1" with photos and videos. Its sub-folders are shown too. Double-click opens a folder. Without a folder the account shows no photos; you can also add one later with "Add Folder ...".</source>
         <translation>Wähle einen Ordner von „%1“ mit Fotos und Videos. Seine Unterordner werden mit angezeigt. Ein Doppelklick öffnet einen Ordner. Ohne Ordner zeigt das Konto keine Fotos; du kannst ihn auch später mit „Ordner hinzufügen …“ hinzufügen.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="255" />
+        <location filename="../src/app/settingspage.cpp" line="263" />
         <source>e.g. Nextcloud private</source>
         <translation>z. B. Nextcloud privat</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="265" />
+        <location filename="../src/app/settingspage.cpp" line="201" />
+        <source>Pear Photos shows the photos and videos of your Nextcloud. Sign in in the browser or with an app password, then choose one or more folders (sub-folders are included).
+Nextcloud favorites are the files in the folder "Favorites" directly inside a photo folder, so a gallery app on the phone (e.g. Fossify Gallery) shows the same favorites. Marking a favorite moves the file there; removing the mark moves it back.</source>
+        <translation>Pear Photos zeigt die Fotos und Videos deiner Nextcloud. Melde dich im Browser oder mit einem App-Passwort an und wähle dann einen oder mehrere Ordner (Unterordner gehören dazu).
+Nextcloud-Favoriten sind die Dateien im Ordner „Favorites“ direkt im Fotoordner. So zeigt eine Galerie-App auf dem Telefon (z. B. Fossify Gallery) dieselben Favoriten. Favorit setzen verschiebt die Datei dorthin, Favorit entfernen verschiebt sie wieder zurück.</translation>
+    </message>
+    <message>
+        <location filename="../src/app/settingspage.cpp" line="273" />
         <source>Or with user name and app password (Nextcloud: Settings &gt; Security):</source>
         <translation>Oder mit Benutzername und App-Passwort (Nextcloud: Einstellungen &gt; Sicherheit):</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="268" />
-        <location filename="../src/app/settingspage.cpp" line="305" />
+        <location filename="../src/app/settingspage.cpp" line="276" />
+        <location filename="../src/app/settingspage.cpp" line="313" />
         <source>Name:</source>
         <translation>Name:</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="269" />
+        <location filename="../src/app/settingspage.cpp" line="277" />
         <source>Server:</source>
         <translation>Server:</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="272" />
+        <location filename="../src/app/settingspage.cpp" line="280" />
         <source>User name:</source>
         <translation>Benutzername:</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="273" />
+        <location filename="../src/app/settingspage.cpp" line="281" />
         <source>App password:</source>
         <translation>App-Passwort:</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="287" />
+        <location filename="../src/app/settingspage.cpp" line="295" />
         <source>Pear Photos reads your iCloud photos the way the iCloud web site does. Apple offers no official interface for this, so it may stop working when Apple changes something. Pear Photos only marks favorites and moves photos to "Recently Deleted" after they were copied to Nextcloud. With Advanced Data Protection you have to allow "Access iCloud Data on the Web" on your iPhone.</source>
         <translation>Pear Photos liest deine iCloud-Fotos so, wie es die iCloud-Webseite tut. Apple bietet dafür keine offizielle Schnittstelle; wenn Apple etwas ändert, kann der Zugang ausfallen. Pear Photos markiert nur Favoriten und legt Fotos erst dann in „Zuletzt gelöscht“, wenn sie in die Nextcloud kopiert wurden. Mit erweitertem Datenschutz musst du „Auf iCloud-Daten im Web zugreifen“ auf dem iPhone erlauben.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="298" />
+        <location filename="../src/app/settingspage.cpp" line="306" />
         <source>The six-digit code Apple shows on your iPhone, iPad or Mac.</source>
         <translation>Der sechsstellige Code, den Apple auf deinem iPhone, iPad oder Mac anzeigt.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="299" />
+        <location filename="../src/app/settingspage.cpp" line="307" />
         <source>Apple ID and password are checked, then Apple shows a code on your Apple devices.</source>
         <translation>Apple-ID und Passwort werden geprüft, danach zeigt Apple einen Code auf deinen Apple-Geräten an.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="306" />
+        <location filename="../src/app/settingspage.cpp" line="314" />
         <source>Apple ID:</source>
         <translation>Apple-ID:</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="307" />
+        <location filename="../src/app/settingspage.cpp" line="315" />
         <source>Password:</source>
         <translation>Passwort:</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="308" />
+        <location filename="../src/app/settingspage.cpp" line="316" />
         <source>Code:</source>
         <translation>Code:</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="554" />
+        <location filename="../src/app/settingspage.cpp" line="562" />
         <source>Remove the account "%1" from Pear Photos? The photos stay on the server; only the index and the stored password are removed.</source>
         <translation>Das Konto „%1“ aus Pear Photos entfernen? Die Fotos bleiben auf dem Server; nur der Index und das gespeicherte Passwort werden entfernt.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="603" />
+        <location filename="../src/app/settingspage.cpp" line="611" />
         <source>Please enter the address of your Nextcloud.</source>
         <translation>Bitte gib die Adresse deiner Nextcloud ein.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="620" />
+        <location filename="../src/app/settingspage.cpp" line="628" />
         <source>Please log in in the browser and allow access. Pear Photos waits ...</source>
         <translation>Bitte melde dich im Browser an und erlaube den Zugriff. Pear Photos wartet …</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="633" />
+        <location filename="../src/app/settingspage.cpp" line="641" />
         <source>The login in the browser was not finished in time.</source>
         <translation>Die Anmeldung im Browser wurde nicht rechtzeitig abgeschlossen.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="646" />
+        <location filename="../src/app/settingspage.cpp" line="654" />
         <source>Nextcloud refused the login.</source>
         <translation>Nextcloud hat die Anmeldung abgelehnt.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="657" />
+        <location filename="../src/app/settingspage.cpp" line="665" />
         <source>Please enter server, user name and app password.</source>
         <translation>Bitte gib Server, Benutzername und App-Passwort ein.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="751" />
+        <location filename="../src/app/settingspage.cpp" line="759" />
         <source>Checking Apple ID and password ...</source>
         <translation>Prüfe Apple-ID und Passwort …</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="761" />
+        <location filename="../src/app/settingspage.cpp" line="769" />
         <source>Request New Code</source>
         <translation>Neuen Code anfordern</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="765" />
+        <location filename="../src/app/settingspage.cpp" line="773" />
         <source>Enter the code shown on your Apple device and click "Sign In". No code? Have it sent by SMS.</source>
         <translation>Gib den Code ein, den dein Apple-Gerät anzeigt, und klicke auf „Anmelden“. Kein Code? Lass ihn per SMS schicken.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="503" />
-        <location filename="../src/app/settingspage.cpp" line="691" />
-        <location filename="../src/app/settingspage.cpp" line="818" />
+        <location filename="../src/app/settingspage.cpp" line="511" />
+        <location filename="../src/app/settingspage.cpp" line="699" />
+        <location filename="../src/app/settingspage.cpp" line="826" />
         <source>The account could not be saved.</source>
         <translation>Das Konto konnte nicht gespeichert werden.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="199" />
+        <location filename="../src/app/settingspage.cpp" line="207" />
         <source>Pear Photos shows the photos and videos of all sources. There are three kinds:
 - Nextcloud (online): reached over the network; needs the account data. Choose one or more folders (sub-folders are included).
 - Local Nextcloud folder: a folder on this computer that the Nextcloud desktop client keeps in sync. It is just a folder, so no account data is needed.
@@ -1128,52 +1135,52 @@ Aus iCloud lassen sich Fotos und Videos in einen Nextcloud-Ordner verschieben; d
 Nextcloud-Favoriten sind die Dateien im Ordner „Favorites“ direkt im Fotoordner. So zeigt eine Galerie-App auf dem Telefon (z. B. Fossify Gallery) dieselben Favoriten. Favorit setzen verschiebt die Datei dorthin, Favorit entfernen verschiebt sie wieder zurück.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="250" />
+        <location filename="../src/app/settingspage.cpp" line="258" />
         <source>Enter the address of your Nextcloud. The easiest way is to log in in the browser (two-factor authentication works there too); Nextcloud then gives Pear Photos an app password of its own. Afterwards you choose the folders with your photos. Pear Photos then works over the network only; a folder synced by the desktop client is added as "Local Nextcloud Folder" instead.</source>
         <translation>Gib die Adresse deiner Nextcloud ein. Am einfachsten meldest du dich im Browser an (dort klappt auch die Zwei-Faktor-Anmeldung); Nextcloud gibt Pear Photos dann ein eigenes App-Passwort. Danach wählst du die Ordner mit deinen Fotos. Pear Photos arbeitet dann nur über das Netz; einen vom Desktop-Client synchronisierten Ordner fügst du stattdessen als „Lokalen Nextcloud-Ordner“ hinzu.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="258" />
+        <location filename="../src/app/settingspage.cpp" line="266" />
         <source>Next step: after connecting you choose the folder with your photos and videos on the server (its sub-folders are included). More folders can be added later with "Add Folder ...".</source>
         <translation>Nächster Schritt: Nach dem Verbinden wählst du den Ordner mit deinen Fotos und Videos auf dem Server aus (seine Unterordner gehören dazu). Weitere Ordner lassen sich später mit „Ordner hinzufügen …“ hinzufügen.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="714" />
+        <location filename="../src/app/settingspage.cpp" line="722" />
         <source>Please enter the code shown on your Apple device.</source>
         <translation>Bitte gib den Code ein, den dein Apple-Gerät anzeigt.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="735" />
+        <location filename="../src/app/settingspage.cpp" line="743" />
         <source>Apple sent a new code to your Apple devices.</source>
         <translation>Apple hat einen neuen Code an deine Apple-Geräte geschickt.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="743" />
+        <location filename="../src/app/settingspage.cpp" line="751" />
         <source>Please enter Apple ID and password.</source>
         <translation>Bitte gib Apple-ID und Passwort ein.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="764" />
+        <location filename="../src/app/settingspage.cpp" line="772" />
         <source>Send Code by SMS to %1</source>
         <translation>Code per SMS an %1 senden</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="782" />
+        <location filename="../src/app/settingspage.cpp" line="790" />
         <source>The code was sent by SMS.</source>
         <translation>Der Code wurde per SMS gesendet.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="867" />
+        <location filename="../src/app/settingspage.cpp" line="875" />
         <source>Folder: %1</source>
         <translation>Ordner: %1</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="869" />
+        <location filename="../src/app/settingspage.cpp" line="877" />
         <source>This folder has no sub-folders.</source>
         <translation>Dieser Ordner hat keine Unterordner.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="897" />
+        <location filename="../src/app/settingspage.cpp" line="905" />
         <source>This folder is already shown.</source>
         <translation>Dieser Ordner wird schon angezeigt.</translation>
     </message>
@@ -1189,30 +1196,30 @@ Nextcloud-Favoriten sind die Dateien im Ordner „Favorites“ direkt im Fotoord
     </message>
     <message>
         <location filename="../src/app/settingspage.cpp" line="177" />
-        <location filename="../src/app/settingspage.cpp" line="524" />
-        <location filename="../src/app/settingspage.cpp" line="827" />
+        <location filename="../src/app/settingspage.cpp" line="532" />
+        <location filename="../src/app/settingspage.cpp" line="835" />
         <source>Request Code</source>
         <translation>Code anfordern</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="456" />
+        <location filename="../src/app/settingspage.cpp" line="464" />
         <source>Folders of "%1" on the server (with all sub-folders):</source>
         <translation>Ordner von „%1“ auf dem Server (mit allen Unterordnern):</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="483" />
         <location filename="../src/app/settingspage.cpp" line="491" />
-        <location filename="../src/app/settingspage.cpp" line="503" />
+        <location filename="../src/app/settingspage.cpp" line="499" />
+        <location filename="../src/app/settingspage.cpp" line="511" />
         <source>Local Nextcloud Folder</source>
         <translation>Lokaler Nextcloud-Ordner</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="492" />
+        <location filename="../src/app/settingspage.cpp" line="500" />
         <source>This folder overlaps with "%1", which is shown already.</source>
         <translation>Dieser Ordner überschneidet sich mit „%1“, der schon angezeigt wird.</translation>
     </message>
     <message>
-        <location filename="../src/app/settingspage.cpp" line="552" />
+        <location filename="../src/app/settingspage.cpp" line="560" />
         <source>Remove the local folder "%1" from Pear Photos? The folder and its files stay untouched.</source>
         <translation>Den lokalen Ordner „%1“ aus Pear Photos entfernen? Der Ordner und seine Dateien bleiben unverändert.</translation>
     </message>

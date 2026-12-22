@@ -196,17 +196,25 @@ SettingsPage::SettingsPage(LibraryStore &store, CredentialStore &credentials, QW
     // account list
     m_listHint->setWordWrap(true);
     m_listHint->setTextFormat(Qt::PlainText); // "<year>/<month>" is no HTML tag
-    m_listHint->setText(tr("Pear Photos shows the photos and videos of all sources. There are three kinds:\n"
-                           "- Nextcloud (online): reached over the network; needs the account data. Choose one or "
-                           "more folders (sub-folders are included).\n"
-                           "- Local Nextcloud folder: a folder on this computer that the Nextcloud desktop client "
-                           "keeps in sync. It is just a folder, so no account data is needed.\n"
-                           "- iCloud: needs Apple ID, password and a two-factor code.\n"
-                           "From iCloud, photos and videos can be moved into a Nextcloud folder; they become JPEG and "
-                           "MP4 files and keep their date; they go into \"Apple/<year>/<month>\" of the folder.\n"
-                           "Nextcloud favorites are the files in the folder \"Favorites\" directly inside a photo "
-                           "folder, so a gallery app on the phone (e.g. Fossify Gallery) shows the same favorites. "
-                           "Marking a favorite moves the file there; removing the mark moves it back."));
+    if (WebPlatform::isWeb())
+        m_listHint->setText(
+            tr("Pear Photos shows the photos and videos of your Nextcloud. Sign in in the browser or with an app "
+               "password, then choose one or more folders (sub-folders are included).\n"
+               "Nextcloud favorites are the files in the folder \"Favorites\" directly inside a photo "
+               "folder, so a gallery app on the phone (e.g. Fossify Gallery) shows the same favorites. "
+               "Marking a favorite moves the file there; removing the mark moves it back."));
+    else
+        m_listHint->setText(tr("Pear Photos shows the photos and videos of all sources. There are three kinds:\n"
+                               "- Nextcloud (online): reached over the network; needs the account data. Choose one or "
+                               "more folders (sub-folders are included).\n"
+                               "- Local Nextcloud folder: a folder on this computer that the Nextcloud desktop client "
+                               "keeps in sync. It is just a folder, so no account data is needed.\n"
+                               "- iCloud: needs Apple ID, password and a two-factor code.\n"
+                               "From iCloud, photos and videos can be moved into a Nextcloud folder; they become JPEG and "
+                               "MP4 files and keep their date; they go into \"Apple/<year>/<month>\" of the folder.\n"
+                               "Nextcloud favorites are the files in the folder \"Favorites\" directly inside a photo "
+                               "folder, so a gallery app on the phone (e.g. Fossify Gallery) shows the same favorites. "
+                               "Marking a favorite moves the file there; removing the mark moves it back."));
     m_accountList->setModel(m_accountModel.get());
     m_accountList->setIconSize(QSize(28, 28));
     m_accountList->setSpacing(4);
