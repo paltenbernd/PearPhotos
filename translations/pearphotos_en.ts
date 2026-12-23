@@ -239,18 +239,18 @@
 <context>
     <name>LibraryScanner</name>
     <message>
-        <location filename="../src/core/sync/libraryscanner.cpp" line="168" />
+        <location filename="../src/core/sync/libraryscanner.cpp" line="170" />
         <source>The folder %1 does not exist.</source>
         <translation type="unfinished" />
     </message>
     <message>
         <location filename="../src/core/sync/libraryscanner.cpp" line="124" />
-        <location filename="../src/core/sync/libraryscanner.cpp" line="178" />
+        <location filename="../src/core/sync/libraryscanner.cpp" line="180" />
         <source>Stopped.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/core/sync/libraryscanner.cpp" line="216" />
+        <location filename="../src/core/sync/libraryscanner.cpp" line="218" />
         <source>iCloud is still preparing the photo library for the web. Please try again later.</source>
         <translation type="unfinished" />
     </message>
@@ -544,12 +544,18 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
     <message numerus="yes">
         <location filename="../src/app/mainwindow.cpp" line="962" />
         <source>%n folder(s)</source>
-        <translation><numerusform>%n folder</numerusform><numerusform>%n folders</numerusform></translation>
+        <translation>
+            <numerusform>%n folder</numerusform>
+            <numerusform>%n folders</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/app/mainwindow.cpp" line="963" />
         <source>%n file(s)</source>
-        <translation><numerusform>%n file</numerusform><numerusform>%n files</numerusform></translation>
+        <translation>
+            <numerusform>%n file</numerusform>
+            <numerusform>%n files</numerusform>
+        </translation>
     </message>
     <message>
         <location filename="../src/app/mainwindow.cpp" line="1000" />
@@ -1822,12 +1828,12 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="227" />
+        <location filename="../src/app/viewerpage.cpp" line="239" />
         <source>Videos cannot be played: the multimedia plugin of Qt (plugins/multimedia) is missing.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="234" />
+        <location filename="../src/app/viewerpage.cpp" line="246" />
         <source>Videos cannot be played with this build: Qt %1 crashes when playing videos on current macOS. Build Pear Photos with Qt 6.5 or newer.</source>
         <translation type="unfinished" />
     </message>
@@ -1864,131 +1870,131 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
 <context>
     <name>ViewerPage</name>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="471" />
+        <location filename="../src/app/viewerpage.cpp" line="493" />
         <source>Back to the grid (Esc)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="478" />
+        <location filename="../src/app/viewerpage.cpp" line="500" />
         <source>Favorite (.)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="479" />
+        <location filename="../src/app/viewerpage.cpp" line="501" />
         <source>Info (I)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="481" />
+        <location filename="../src/app/viewerpage.cpp" line="503" />
         <source>Move to Nextcloud</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="484" />
+        <location filename="../src/app/viewerpage.cpp" line="506" />
         <source>Export ...</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="485" />
-        <location filename="../src/app/viewerpage.cpp" line="577" />
+        <location filename="../src/app/viewerpage.cpp" line="507" />
+        <location filename="../src/app/viewerpage.cpp" line="599" />
         <source>Delete</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="486" />
-        <location filename="../src/app/viewerpage.cpp" line="725" />
+        <location filename="../src/app/viewerpage.cpp" line="508" />
+        <location filename="../src/app/viewerpage.cpp" line="747" />
         <source>Slide Show ...</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="510" />
+        <location filename="../src/app/viewerpage.cpp" line="532" />
         <source>File:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="511" />
+        <location filename="../src/app/viewerpage.cpp" line="533" />
         <source>Taken:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="512" />
+        <location filename="../src/app/viewerpage.cpp" line="534" />
         <source>Size:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="513" />
+        <location filename="../src/app/viewerpage.cpp" line="535" />
         <source>Dimensions:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="514" />
+        <location filename="../src/app/viewerpage.cpp" line="536" />
         <source>Type:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="515" />
+        <location filename="../src/app/viewerpage.cpp" line="537" />
         <source>Kept in:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="516" />
+        <location filename="../src/app/viewerpage.cpp" line="538" />
         <source>On this computer:</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="572" />
+        <location filename="../src/app/viewerpage.cpp" line="594" />
         <source>%1 of %2</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="577" />
+        <location filename="../src/app/viewerpage.cpp" line="599" />
         <source>Restore</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="579" />
+        <location filename="../src/app/viewerpage.cpp" line="601" />
         <source>Loading %1 ...</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="611" />
+        <location filename="../src/app/viewerpage.cpp" line="633" />
         <source>%1 cannot be shown.
 %2</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="617" />
+        <location filename="../src/app/viewerpage.cpp" line="639" />
         <source>The video format is not supported. Installing the package gstreamer1.0-libav may help.</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="635" />
+        <location filename="../src/app/viewerpage.cpp" line="657" />
         <source>No Nextcloud folder set up</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="674" />
-        <location filename="../src/app/viewerpage.cpp" line="675" />
+        <location filename="../src/app/viewerpage.cpp" line="696" />
+        <location filename="../src/app/viewerpage.cpp" line="697" />
         <source>unknown</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="680" />
+        <location filename="../src/app/viewerpage.cpp" line="702" />
         <source>Video</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="680" />
+        <location filename="../src/app/viewerpage.cpp" line="702" />
         <source>Photo</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="682" />
+        <location filename="../src/app/viewerpage.cpp" line="704" />
         <source>no (only on the server)</source>
         <translation type="unfinished" />
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="727" />
+        <location filename="../src/app/viewerpage.cpp" line="749" />
         <source>Properties ...</source>
         <translation type="unfinished" />
     </message>
@@ -2083,6 +2089,19 @@ Nextcloud favorites are the files in the folder "Favorites" directly inside a ph
     <message>
         <location filename="../src/core/network/webdavclient.cpp" line="504" />
         <source>Preview</source>
+        <translation type="unfinished" />
+    </message>
+</context>
+<context>
+    <name>WebVideo</name>
+    <message>
+        <location filename="../src/app/webvideo.cpp" line="170" />
+        <source>This browser cannot play the format of this video.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../src/app/webvideo.cpp" line="171" />
+        <source>The browser cannot play this video (error %1).</source>
         <translation type="unfinished" />
     </message>
 </context>

@@ -399,7 +399,9 @@ Unterschiede zur Desktop-Version:
   die die Nextcloud erzeugt (dafür muss die Nextcloud HEIC-Vorschauen können). Beim Import werden
   Dateien unverändert hochgeladen; HEIC wird also nicht nach JPEG und Videos werden nicht nach MP4
   gewandelt (im Browser gibt es weder libheif noch ffmpeg). Die Nextcloud kann alles davon speichern.
-- **Videos** spielt der Browser ab: H.264 überall, HEVC nur, wo der Browser es kann. Die ausführliche
+- **Videos** spielt der Browser selbst ab, mit seinen eigenen Bedienelementen über der Videofläche:
+  H.264 überall, HEVC (iPhone) in Safari und damit auf dem iPad. Auf iPad und iPhone startet ein Video
+  erst nach einem Tippen auf „Abspielen“, so verlangt es der Browser. Die ausführliche
   Duplikatsuche lässt Videos aus (ohne ffmpeg gibt es keine Einzelbilder zum Vergleichen), und der
   Aufnahmeort von Videos ist unbekannt.
 - **Import:** „Importieren …“ öffnet die Dateiauswahl des Browsers (mehrere Dateien auf einmal).

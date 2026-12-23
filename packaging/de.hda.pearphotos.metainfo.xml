@@ -63,6 +63,12 @@
   </supports>
 
   <releases>
+    <release version="1.0.7" date="2026-12-23">
+      <description>
+        <p>Web version: videos are played by the video element of the browser (picture also on the iPad, HEVC in Safari).</p>
+        <p xml:lang="de">Web-Version: Videos spielt das Video-Element des Browsers ab (Bild auch auf dem iPad, HEVC in Safari).</p>
+      </description>
+    </release>
     <release version="1.0.6" date="2026-12-23">
       <description>
         <p>Web version: videos are played (the multimedia support is built in there).</p>

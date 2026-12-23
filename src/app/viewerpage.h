@@ -18,6 +18,7 @@
 #include <QVideoFrame>
 #include <QVideoSink>
 #include <QVideoWidget>
+#include "webvideo.h"
 #include <QWidget>
 #include <memory>
 
@@ -162,6 +163,7 @@ private:
 
     std::unique_ptr<QMediaPlayer> m_player;
     std::unique_ptr<QAudioOutput> m_audio;
+    std::unique_ptr<WebVideo> m_web; // web version: the video element of the browser plays
     // Members are destroyed in reverse order: parents before children, widgets before their layouts.
     std::unique_ptr<QVBoxLayout> m_layout;
     std::unique_ptr<QWidget> m_controls;

@@ -223,6 +223,18 @@ QMediaPlayer &VideoPanel::player()
 // Plays a video file from the start.
 void VideoPanel::play(const QString &path)
 {
+#ifdef Q_OS_WASM
+    // in the browser its own video element plays (see WebVideo): picture also in Safari/WebKit,
+    // started by a tap on its controls where the browser demands it
+    if (!m_web) {
+        m_web = std::make_unique<WebVideo>(*this);
+        connect(m_web.get(), &WebVideo::failed, this, &VideoPanel::failed);
+        connect(m_web.get(), &WebVideo::ended, this, &VideoPanel::ended);
+    }
+    m_controls->hide(); // the browser has its own
+    m_web->play(path, true);
+    return;
+#endif
     if (!backendAvailable()) { // Qt (6.4) would stop the whole app
         emit failed(tr("Videos cannot be played: the multimedia plugin of Qt (plugins/multimedia) is missing."));
         return;
@@ -245,6 +257,8 @@ void VideoPanel::play(const QString &path)
 // Stops playing.
 void VideoPanel::stop()
 {
+    if (m_web)
+        m_web->stop();
     if (!m_player)
         return;
     m_player->stop();
@@ -299,6 +313,10 @@ QImage VideoPanel::shownFrame() const
 // Play or pause.
 void VideoPanel::togglePlay()
 {
+    if (m_web && m_web->isActive()) {
+        m_web->togglePlay();
+        return;
+    }
     if (!m_player)
         return;
     if (m_player->playbackState() == QMediaPlayer::PlayingState)

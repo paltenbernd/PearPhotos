@@ -13,7 +13,8 @@ HEADERS += \
     $$PWD/slideshow.h \
     $$PWD/theme.h \
     $$PWD/viewerpage.h \
-    $$PWD/webfilepicker.h
+    $$PWD/webfilepicker.h \
+    $$PWD/webvideo.h
 
 SOURCES += \
     $$PWD/activitydialog.cpp \
@@ -28,4 +29,5 @@ SOURCES += \
     $$PWD/slideshow.cpp \
     $$PWD/theme.cpp \
     $$PWD/viewerpage.cpp \
-    $$PWD/webfilepicker.cpp
+    $$PWD/webfilepicker.cpp \
+    $$PWD/webvideo.cpp
