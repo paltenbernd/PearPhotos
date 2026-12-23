@@ -269,12 +269,16 @@ void VideoPanel::onMediaStatusChanged(QMediaPlayer::MediaStatus status)
 // Whether a multimedia backend of Qt can be found.
 bool VideoPanel::backendAvailable()
 {
+#ifdef Q_OS_WASM
+    return true; // in the browser Qt Multimedia is built into the program (it plays with the browser)
+#else
     const QStringList paths = QCoreApplication::libraryPaths();
     for (const QString &path : paths) {
         if (!QDir(path + QStringLiteral("/multimedia")).entryList(QDir::Files).isEmpty())
             return true;
     }
     return false;
+#endif
 }
 
 // Whether the video area paints the frames itself.

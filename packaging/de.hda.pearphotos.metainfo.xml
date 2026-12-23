@@ -63,6 +63,12 @@
   </supports>
 
   <releases>
+    <release version="1.0.6" date="2026-12-23">
+      <description>
+        <p>Web version: videos are played (the multimedia support is built in there).</p>
+        <p xml:lang="de">Web-Version: Videos werden abgespielt (die Multimedia-Unterstützung ist dort eingebaut).</p>
+      </description>
+    </release>
     <release version="1.0.5" date="2026-12-23">
       <description>
         <p>Reading large Nextcloud libraries: the metadata of the server is stored in one go (in the browser it took hours).</p>
