@@ -63,6 +63,12 @@
   </supports>
 
   <releases>
+    <release version="1.0.5" date="2026-12-23">
+      <description>
+        <p>Reading large Nextcloud libraries: the metadata of the server is stored in one go (in the browser it took hours).</p>
+        <p xml:lang="de">Große Nextcloud-Bibliotheken: Die Metadaten des Servers werden in einem Rutsch gespeichert (im Browser dauerte das Stunden).</p>
+      </description>
+    </release>
     <release version="1.0.4" date="2026-12-22">
       <description>
         <p>The status line shows the progress of reading; a click on it shows every request to the servers (activity log).</p>

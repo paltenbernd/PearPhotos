@@ -4,6 +4,7 @@
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QTimeZone>
+#include <QElapsedTimer>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -34,6 +35,9 @@ private slots:
     void storesLocalFolders();
     // Removing a folder removes its media; removing the account removes everything.
     void removesFoldersAndAccounts();
+    // The metadata of many media are stored in one go (one transaction: fast also in the browser),
+    // replacing older values; nothing given changes nothing.
+    void savesManyPhotoMetasAtOnce();
 
 private:
     // A Nextcloud item.
@@ -385,6 +389,38 @@ void TestLibraryStore::removesFoldersAndAccounts()
     store.removeAccount(QStringLiteral("n1"));
     QVERIFY(store.itemsOfAccount(QStringLiteral("n1")).isEmpty());
     QVERIFY(store.accounts().isEmpty());
+}
+
+// Many metadata at once.
+void TestLibraryStore::savesManyPhotoMetasAtOnce()
+{
+    QTemporaryDir dir;
+    LibraryStore store(dir.filePath(QStringLiteral("db.sqlite")));
+    PhotoMeta old;
+    old.taken = 1;
+    store.savePhotoMeta(QStringLiteral("k0"), old);
+    QHash<QString, PhotoMeta> metas;
+    for (int i = 0; i < 20000; ++i) {
+        PhotoMeta meta;
+        meta.taken = 1500000000 + i;
+        meta.width = 4032;
+        meta.height = 3024;
+        meta.camera = QStringLiteral("Fairphone");
+        metas.insert(QStringLiteral("k%1").arg(i), meta);
+    }
+    QElapsedTimer timer;
+    timer.start();
+    QVERIFY(store.savePhotoMetas(metas));
+    QVERIFY2(timer.elapsed() < 5000, qPrintable(QString::number(timer.elapsed())));
+    bool known = false;
+    const PhotoMeta first = store.photoMeta(QStringLiteral("k0"), known);
+    QVERIFY(known);
+    QCOMPARE(first.taken, qint64(1500000000)); // replaced
+    const PhotoMeta last = store.photoMeta(QStringLiteral("k19999"), known);
+    QVERIFY(known);
+    QCOMPARE(last.camera, QStringLiteral("Fairphone"));
+    QCOMPARE(last.width, 4032);
+    QVERIFY(store.savePhotoMetas(QHash<QString, PhotoMeta>()));
 }
 
 QTEST_GUILESS_MAIN(TestLibraryStore)

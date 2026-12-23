@@ -128,6 +128,10 @@ public:
     // Stores what is known of a photo without loading it.
     void savePhotoMeta(const QString &cacheKey, const PhotoMeta &meta);
 
+    // Remembers the metadata of many media at once (one transaction: tens of thousands of single
+    // writes would take minutes in the browser). Returns false if the transaction failed.
+    bool savePhotoMetas(const QHash<QString, PhotoMeta> &metas);
+
     // Remembers that two media are the same; false if that was known already.
     bool addDuplicatePair(const QString &cacheKeyA, const QString &cacheKeyB);
 

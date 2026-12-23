@@ -152,8 +152,10 @@ void LibraryStore::createSchema()
 {
     QSqlQuery query(QSqlDatabase::database(m_connectionName));
 #ifdef Q_OS_WASM
-    // in the browser without WAL: it needs shared memory of the file system, which is only emulated there
+    // in the browser without WAL: it needs shared memory of the file system, which is only emulated there;
+    // syncing to disk means nothing in the memory of the tab (it is saved into the IndexedDB as a whole)
     query.exec(QStringLiteral("PRAGMA journal_mode=DELETE"));
+    query.exec(QStringLiteral("PRAGMA synchronous=OFF"));
 #else
     query.exec(QStringLiteral("PRAGMA journal_mode=WAL"));
 #endif
@@ -655,6 +657,32 @@ void LibraryStore::savePhotoMeta(const QString &cacheKey, const PhotoMeta &meta)
     query.addBindValue(meta.height);
     query.addBindValue(meta.camera);
     query.exec();
+}
+
+// Remembers the metadata of many media at once.
+bool LibraryStore::savePhotoMetas(const QHash<QString, PhotoMeta> &metas)
+{
+    if (metas.isEmpty())
+        return true;
+    QSqlDatabase db = QSqlDatabase::database(m_connectionName);
+    bool ok = db.transaction();
+    {
+        QSqlQuery query(db);
+        query.prepare(QStringLiteral("INSERT OR REPLACE INTO photo_meta (cache_key, taken, width, height, camera) "
+                                     "VALUES (?, ?, ?, ?, ?)"));
+        for (auto it = metas.cbegin(); ok && it != metas.cend(); ++it) {
+            query.addBindValue(it.key());
+            query.addBindValue(it.value().taken);
+            query.addBindValue(it.value().width);
+            query.addBindValue(it.value().height);
+            query.addBindValue(it.value().camera);
+            ok = query.exec();
+        }
+    }
+    if (ok)
+        return db.commit();
+    db.rollback();
+    return false;
 }
 
 // Remembers that two media are the same.

@@ -139,6 +139,7 @@ bool LibraryScanner::scanNextcloud(const Account &account, QList<MediaItem> &ite
         }
     }
     // what the server knows of the photos (Nextcloud 28 or newer): for the search for more duplicates
+    QHash<QString, PhotoMeta> metas;
     for (const DavEntry &entry : std::as_const(files)) {
         if (entry.isDirectory || (entry.originalDateTime == 0 && entry.width == 0 && entry.camera.isEmpty()))
             continue;
@@ -151,8 +152,9 @@ bool LibraryScanner::scanNextcloud(const Account &account, QList<MediaItem> &ite
         meta.width = entry.width;
         meta.height = entry.height;
         meta.camera = entry.camera;
-        m_store->savePhotoMeta(item.cacheKey(), meta);
+        metas.insert(item.cacheKey(), meta);
     }
+    m_store->savePhotoMetas(metas); // all at once
     QList<DavEntry> trash;
     dav.listTrash(trash); // no trash bin app: simply no "Recently Deleted" entries
     items = nextcloudItems(account, files, trash, m_store->itemsOfAccount(account.id));
