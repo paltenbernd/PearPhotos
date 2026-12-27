@@ -258,93 +258,110 @@
 <context>
     <name>LibraryView</name>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="220" />
+        <location filename="../src/app/libraryview.cpp" line="323" />
         <source>Years</source>
         <translation>Jahre</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="221" />
+        <location filename="../src/app/libraryview.cpp" line="324" />
         <source>Months</source>
         <translation>Monate</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="222" />
+        <location filename="../src/app/libraryview.cpp" line="325" />
         <location filename="../src/tests/tst_translations/tst_translations.cpp" line="60" />
         <source>All Photos</source>
         <translation>Alle Fotos</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="242" />
+        <location filename="../src/app/libraryview.cpp" line="345" />
         <source>Size of the thumbnails (also Ctrl+mouse wheel)</source>
         <translation>Größe der Miniaturen (auch Strg+Mausrad)</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="244" />
+        <location filename="../src/app/libraryview.cpp" line="347" />
+        <location filename="../src/app/libraryview.cpp" line="713" />
+        <source>Select</source>
+        <translation>Auswählen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/libraryview.cpp" line="348" />
+        <location filename="../src/app/libraryview.cpp" line="715" />
+        <source>Select several photos and videos by tapping them</source>
+        <translation>Mehrere Fotos und Videos durch Antippen auswählen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/libraryview.cpp" line="351" />
+        <source>Deselect All</source>
+        <translation>Alle abwählen</translation>
+    </message>
+    <message>
+        <location filename="../src/app/libraryview.cpp" line="354" />
         <source>Import photos and videos into this folder ...</source>
         <translation>Fotos und Videos in diesen Ordner importieren …</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="245" />
-        <location filename="../src/app/libraryview.cpp" line="561" />
+        <location filename="../src/app/libraryview.cpp" line="355" />
+        <location filename="../src/app/libraryview.cpp" line="679" />
         <source>Favorite</source>
         <translation>Favorit</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="246" />
-        <location filename="../src/app/libraryview.cpp" line="565" />
-        <location filename="../src/app/libraryview.cpp" line="891" />
+        <location filename="../src/app/libraryview.cpp" line="356" />
+        <location filename="../src/app/libraryview.cpp" line="683" />
+        <location filename="../src/app/libraryview.cpp" line="1038" />
         <source>Move to Nextcloud</source>
         <translation>Zur Nextcloud verschieben</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="247" />
-        <location filename="../src/app/libraryview.cpp" line="896" />
+        <location filename="../src/app/libraryview.cpp" line="357" />
+        <location filename="../src/app/libraryview.cpp" line="1043" />
         <source>Export ...</source>
         <translation>Exportieren …</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="248" />
-        <location filename="../src/app/libraryview.cpp" line="570" />
-        <location filename="../src/app/libraryview.cpp" line="905" />
+        <location filename="../src/app/libraryview.cpp" line="358" />
+        <location filename="../src/app/libraryview.cpp" line="688" />
+        <location filename="../src/app/libraryview.cpp" line="1052" />
         <source>Compare Selected</source>
         <translation>Ausgewählte vergleichen</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="249" />
+        <location filename="../src/app/libraryview.cpp" line="359" />
         <source>Slide Show ...</source>
         <translation>Dia-Show …</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="250" />
-        <location filename="../src/app/libraryview.cpp" line="916" />
+        <location filename="../src/app/libraryview.cpp" line="360" />
+        <location filename="../src/app/libraryview.cpp" line="1063" />
         <source>Delete</source>
         <translation>Löschen</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="251" />
-        <location filename="../src/app/libraryview.cpp" line="254" />
-        <location filename="../src/app/libraryview.cpp" line="914" />
+        <location filename="../src/app/libraryview.cpp" line="361" />
+        <location filename="../src/app/libraryview.cpp" line="364" />
+        <location filename="../src/app/libraryview.cpp" line="1061" />
         <source>Restore</source>
         <translation>Wiederherstellen</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="257" />
+        <location filename="../src/app/libraryview.cpp" line="367" />
         <source>Keep the best copy of each photo or video and delete the others (all shown, or the selected ones)</source>
         <translation>Von jedem Foto oder Video die beste Kopie behalten und die anderen löschen (alle gezeigten oder die ausgewählten)</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="259" />
-        <location filename="../src/app/libraryview.cpp" line="912" />
+        <location filename="../src/app/libraryview.cpp" line="369" />
+        <location filename="../src/app/libraryview.cpp" line="1059" />
         <source>Merge</source>
         <translation>Zusammenführen</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="366" />
+        <location filename="../src/app/libraryview.cpp" line="480" />
         <source>No recently deleted items.</source>
         <translation>Keine zuletzt gelöschten Objekte.</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="367" />
+        <location filename="../src/app/libraryview.cpp" line="481" />
         <source>No photos or videos.
 
 Add an account in the settings (gear below the sidebar) or drop files here.</source>
@@ -353,40 +370,50 @@ Add an account in the settings (gear below the sidebar) or drop files here.</sou
 Füge in den Einstellungen (Zahnrad unter der Seitenleiste) ein Konto hinzu oder ziehe Dateien hierher.</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="411" />
+        <location filename="../src/app/libraryview.cpp" line="525" />
         <source>No Nextcloud folder set up</source>
         <translation>Kein Nextcloud-Ordner eingerichtet</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="561" />
+        <location filename="../src/app/libraryview.cpp" line="679" />
         <source>Remove from Favorites</source>
         <translation>Aus Favoriten entfernen</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="564" />
+        <location filename="../src/app/libraryview.cpp" line="682" />
         <source>Only media in iCloud can be moved to Nextcloud.</source>
         <translation>Nur Medien aus iCloud lassen sich in die Nextcloud verschieben.</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="572" />
+        <location filename="../src/app/libraryview.cpp" line="690" />
         <source>Compare Selected: select at least two photos or videos to find out whether they are the same (also in another resolution).</source>
         <translation>Ausgewählte vergleichen: Wähle mindestens zwei Fotos oder Videos, um herauszufinden, ob sie gleich sind (auch in anderer Auflösung).</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="575" />
+        <location filename="../src/app/libraryview.cpp" line="693" />
         <source>Too many for an exact comparison: %1 of at most %2 points (a photo counts 1, a video 8 plus 1 per 100 MB).</source>
         <translation>Zu viele für einen genauen Vergleich: %1 von höchstens %2 Punkten (ein Foto zählt 1, ein Video 8 plus 1 je 100 MB).</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/libraryview.cpp" line="580" />
+        <location filename="../src/app/libraryview.cpp" line="698" />
         <source>Compare %n selected item(s) exactly (%1 of %2 points).</source>
         <translation>
             <numerusform>%n ausgewähltes Objekt genau vergleichen (%1 von %2 Punkten).</numerusform>
             <numerusform>%n ausgewählte Objekte genau vergleichen (%1 von %2 Punkten).</numerusform>
         </translation>
     </message>
+    <message>
+        <location filename="../src/app/libraryview.cpp" line="713" />
+        <source>Done</source>
+        <translation>Fertig</translation>
+    </message>
+    <message>
+        <location filename="../src/app/libraryview.cpp" line="714" />
+        <source>End selecting: a double tap opens a photo or video again</source>
+        <translation>Auswählen beenden: Ein Doppeltippen öffnet wieder ein Foto oder Video</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/app/libraryview.cpp" line="597" />
+        <location filename="../src/app/libraryview.cpp" line="743" />
         <source>%n photo(s)</source>
         <translation>
             <numerusform>%n Foto</numerusform>
@@ -394,7 +421,7 @@ Füge in den Einstellungen (Zahnrad unter der Seitenleiste) ein Konto hinzu oder
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/libraryview.cpp" line="598" />
+        <location filename="../src/app/libraryview.cpp" line="744" />
         <source>%n video(s)</source>
         <translation>
             <numerusform>%n Video</numerusform>
@@ -402,7 +429,7 @@ Füge in den Einstellungen (Zahnrad unter der Seitenleiste) ein Konto hinzu oder
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/app/libraryview.cpp" line="656" />
+        <location filename="../src/app/libraryview.cpp" line="802" />
         <source>%n selected</source>
         <translation>
             <numerusform>%n ausgewählt</numerusform>
@@ -410,32 +437,32 @@ Füge in den Einstellungen (Zahnrad unter der Seitenleiste) ein Konto hinzu oder
         </translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="885" />
+        <location filename="../src/app/libraryview.cpp" line="1032" />
         <source>Open</source>
         <translation>Öffnen</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="898" />
+        <location filename="../src/app/libraryview.cpp" line="1045" />
         <source>Change Date and Time ...</source>
         <translation>Datum und Uhrzeit ändern …</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="906" />
+        <location filename="../src/app/libraryview.cpp" line="1053" />
         <source>Compare Selected (too many: %1 of %2 points)</source>
         <translation>Ausgewählte vergleichen (zu viele: %1 von %2 Punkten)</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="919" />
+        <location filename="../src/app/libraryview.cpp" line="1066" />
         <source>Properties ...</source>
         <translation>Eigenschaften …</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="922" />
+        <location filename="../src/app/libraryview.cpp" line="1069" />
         <source>Import ...</source>
         <translation>Importieren …</translation>
     </message>
     <message>
-        <location filename="../src/app/libraryview.cpp" line="927" />
+        <location filename="../src/app/libraryview.cpp" line="1074" />
         <source>Search for More Duplicates (slow) ...</source>
         <translation>Nach weiteren Duplikaten suchen (langwierig) …</translation>
     </message>
@@ -1277,48 +1304,48 @@ Nextcloud-Favoriten sind die Dateien im Ordner „Favorites“ direkt im Fotoord
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="297" />
-        <location filename="../src/app/sidebar.cpp" line="441" />
+        <location filename="../src/app/sidebar.cpp" line="298" />
+        <location filename="../src/app/sidebar.cpp" line="442" />
         <source>Click: what is going on</source>
         <translation>Klicken: Was gerade passiert</translation>
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="300" />
+        <location filename="../src/app/sidebar.cpp" line="301" />
         <source>Stop after the current item</source>
         <translation>Nach dem aktuellen Objekt anhalten</translation>
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="310" />
+        <location filename="../src/app/sidebar.cpp" line="311" />
         <source>Smaller (Ctrl+-)</source>
         <translation>Kleiner (Strg+-)</translation>
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="312" />
+        <location filename="../src/app/sidebar.cpp" line="313" />
         <source>Larger (Ctrl++)</source>
         <translation>Größer (Strg++)</translation>
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="316" />
+        <location filename="../src/app/sidebar.cpp" line="317" />
         <source>Refresh now and load missing previews again (F5)</source>
         <translation>Jetzt aktualisieren und fehlende Vorschaubilder neu laden (F5)</translation>
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="318" />
+        <location filename="../src/app/sidebar.cpp" line="319" />
         <source>Accounts and Settings</source>
         <translation>Konten und Einstellungen</translation>
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="474" />
+        <location filename="../src/app/sidebar.cpp" line="475" />
         <source>Undo (Ctrl+Z): nothing to undo</source>
         <translation>Rückgängig (Strg+Z): nichts rückgängig zu machen</translation>
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="475" />
+        <location filename="../src/app/sidebar.cpp" line="476" />
         <source>Undo: %1 (Ctrl+Z)</source>
         <translation>Rückgängig: %1 (Strg+Z)</translation>
     </message>
     <message>
-        <location filename="../src/app/sidebar.cpp" line="485" />
+        <location filename="../src/app/sidebar.cpp" line="486" />
         <source>Search for More Duplicates (slow) ...</source>
         <translation>Nach weiteren Duplikaten suchen (langwierig) …</translation>
     </message>
@@ -1879,132 +1906,132 @@ Nextcloud-Favoriten sind die Dateien im Ordner „Favorites“ direkt im Fotoord
 <context>
     <name>ViewerPage</name>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="493" />
+        <location filename="../src/app/viewerpage.cpp" line="494" />
         <source>Back to the grid (Esc)</source>
         <translation>Zurück zur Übersicht (Esc)</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="500" />
+        <location filename="../src/app/viewerpage.cpp" line="501" />
         <source>Favorite (.)</source>
         <translation>Favorit (.)</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="501" />
+        <location filename="../src/app/viewerpage.cpp" line="502" />
         <source>Info (I)</source>
         <translation>Info (I)</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="503" />
+        <location filename="../src/app/viewerpage.cpp" line="504" />
         <source>Move to Nextcloud</source>
         <translation>Zur Nextcloud verschieben</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="506" />
+        <location filename="../src/app/viewerpage.cpp" line="507" />
         <source>Export ...</source>
         <translation>Exportieren …</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="507" />
-        <location filename="../src/app/viewerpage.cpp" line="599" />
+        <location filename="../src/app/viewerpage.cpp" line="508" />
+        <location filename="../src/app/viewerpage.cpp" line="600" />
         <source>Delete</source>
         <translation>Löschen</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="508" />
-        <location filename="../src/app/viewerpage.cpp" line="747" />
+        <location filename="../src/app/viewerpage.cpp" line="509" />
+        <location filename="../src/app/viewerpage.cpp" line="748" />
         <source>Slide Show ...</source>
         <translation>Dia-Show …</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="532" />
+        <location filename="../src/app/viewerpage.cpp" line="533" />
         <source>File:</source>
         <translation>Datei:</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="533" />
+        <location filename="../src/app/viewerpage.cpp" line="534" />
         <source>Taken:</source>
         <translation>Aufgenommen:</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="534" />
+        <location filename="../src/app/viewerpage.cpp" line="535" />
         <source>Size:</source>
         <translation>Größe:</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="535" />
+        <location filename="../src/app/viewerpage.cpp" line="536" />
         <source>Dimensions:</source>
         <translation>Abmessungen:</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="536" />
+        <location filename="../src/app/viewerpage.cpp" line="537" />
         <source>Type:</source>
         <translation>Art:</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="537" />
+        <location filename="../src/app/viewerpage.cpp" line="538" />
         <source>Kept in:</source>
         <translation>Gespeichert in:</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="594" />
+        <location filename="../src/app/viewerpage.cpp" line="595" />
         <source>%1 of %2</source>
         <translation>%1 von %2</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="599" />
+        <location filename="../src/app/viewerpage.cpp" line="600" />
         <source>Restore</source>
         <translation>Wiederherstellen</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="601" />
+        <location filename="../src/app/viewerpage.cpp" line="602" />
         <source>Loading %1 ...</source>
         <translation>Lade %1 …</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="633" />
+        <location filename="../src/app/viewerpage.cpp" line="634" />
         <source>%1 cannot be shown.
 %2</source>
         <translation>%1 kann nicht angezeigt werden.
 %2</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="639" />
+        <location filename="../src/app/viewerpage.cpp" line="640" />
         <source>The video format is not supported. Installing the package gstreamer1.0-libav may help.</source>
         <translation>Das Videoformat wird nicht unterstützt. Das Paket gstreamer1.0-libav kann helfen.</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="657" />
+        <location filename="../src/app/viewerpage.cpp" line="658" />
         <source>No Nextcloud folder set up</source>
         <translation>Kein Nextcloud-Ordner eingerichtet</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="696" />
         <location filename="../src/app/viewerpage.cpp" line="697" />
+        <location filename="../src/app/viewerpage.cpp" line="698" />
         <source>unknown</source>
         <translation>unbekannt</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="702" />
+        <location filename="../src/app/viewerpage.cpp" line="703" />
         <source>Video</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="702" />
+        <location filename="../src/app/viewerpage.cpp" line="703" />
         <source>Photo</source>
         <translation>Foto</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="749" />
+        <location filename="../src/app/viewerpage.cpp" line="750" />
         <source>Properties ...</source>
         <translation>Eigenschaften …</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="538" />
+        <location filename="../src/app/viewerpage.cpp" line="539" />
         <source>On this computer:</source>
         <translation>Auf diesem Rechner:</translation>
     </message>
     <message>
-        <location filename="../src/app/viewerpage.cpp" line="704" />
+        <location filename="../src/app/viewerpage.cpp" line="705" />
         <source>no (only on the server)</source>
         <translation>nein (nur auf dem Server)</translation>
     </message>

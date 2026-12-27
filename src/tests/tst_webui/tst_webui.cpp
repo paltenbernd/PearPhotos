@@ -29,6 +29,8 @@ private slots:
     void offersNoMoving();
     // Accounts of an older address of the page are pointed to the proxy next to the page.
     void adoptsProxyAddress();
+    // Touch: taps deselect, "Select" and "Deselect All" are offered in "All Photos".
+    void offersTouchSelection();
 
 private:
     std::unique_ptr<QTemporaryDir> m_dir;
@@ -154,4 +156,22 @@ void TestWebUi::adoptsProxyAddress()
 }
 
 QTEST_MAIN(TestWebUi)
+// Touch selection.
+void TestWebUi::offersTouchSelection()
+{
+    MainWindow window(m_dir->path(), false);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    LibraryView &library = window.library();
+    library.setMode(LibraryView::Mode::All);
+    QVERIFY(library.gridView().touchSelection());
+    QVERIFY(library.selectButton().isVisibleTo(&library));
+    QVERIFY(!library.deselectButton().isVisibleTo(&library)); // nothing selected
+    library.selectButton().setChecked(true);
+    QVERIFY(library.gridView().isSelectMode());
+    library.setMode(LibraryView::Mode::Years);
+    QVERIFY(!library.selectButton().isVisibleTo(&library));
+    QVERIFY(!library.gridView().isSelectMode());
+}
+
 #include "tst_webui.moc"

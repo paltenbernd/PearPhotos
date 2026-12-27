@@ -407,6 +407,12 @@ Unterschiede zur Desktop-Version:
 - **Import:** „Importieren …“ öffnet die Dateiauswahl des Browsers (mehrere Dateien auf einmal).
   **Export:** Jede Datei kommt als Download; der Browser fragt eventuell, ob die Seite mehrere Dateien
   herunterladen darf.
+- **Bedienen mit dem Finger (iPad):** Tippen wählt ein Medium aus, erneutes Tippen hebt die Auswahl
+  wieder auf, Doppeltippen öffnet es. Für mehrere Medien gibt es in „Alle Fotos“ den Knopf
+  **„Auswählen“**: Danach nimmt jedes Tippen ein Medium in die Auswahl auf oder wieder heraus,
+  „Fertig“ beendet das. **„Alle abwählen“** erscheint, sobald etwas ausgewählt ist. **Langes Drücken**
+  (eine halbe Sekunde) öffnet das Kontextmenü – im Raster, in der Großansicht und in der Seitenleiste
+  (z. B. auf „Duplikate“). Langes Drücken wirkt auch am Desktop mit Maus, Touchpad oder Touchscreen.
 - Es gibt kein „Beenden“ und keine Einzelinstanz: Jeder Tab ist unabhängig. Das Fenster füllt die Seite.
 - **Was gerade passiert:** Beim Lesen zeigt die Statuszeile unten links, wie viele Ordner und Dateien
   schon gelesen sind. Ein Klick auf die Statuszeile öffnet ein Protokoll aller Anfragen an die Server,
@@ -421,8 +427,8 @@ Unterschiede zur Desktop-Version:
   Threads (Web Workers). Dort wartet ein synchroner `XMLHttpRequest` auf jede Antwort, ganz ohne
   Asyncify (`src/core/network/httpsession_wasm.cpp`). Downloads kommen stückweise (Range-Anfragen zu je
   16 MB). Threads brauchen „Cross-Origin Isolation“; die Header dafür setzt die nginx-Konfiguration.
-- SQLite sperrt im Browser über eine Sperrdatei (`vfs=unix-dotfile`), weil Datei-Locks dort nichts
-  bewirken.
+- SQLite nutzt im Browser das normale VFS (die Sperren gelten innerhalb des Tabs) mit
+  `journal_mode=DELETE`; übrig gebliebene Sperrdateien entfernt der Start.
 - `packaging/wasm/pearphotos-pre.js` läuft vor dem Programmstart: Es bindet `/pearphotos` als
   IndexedDB-Dateisystem ein, lädt es und entschlüsselt die Zugangsdaten.
 - `CONFIG+=web_ui` baut die Oberfläche der Web-Version am Desktop, zum Ausprobieren ohne Emscripten und

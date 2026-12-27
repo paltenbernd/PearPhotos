@@ -2,6 +2,7 @@
 #define VIEWERPAGE_H
 
 #include "libraryview.h"
+#include "longpress.h"
 #include "model/mediaitem.h"
 #include <QSet>
 #include <QAudioOutput>
@@ -280,6 +281,7 @@ private:
     std::unique_ptr<QToolButton> m_deleteButton;
     std::unique_ptr<QToolButton> m_slideshowButton;
     std::unique_ptr<ImageCanvas> m_canvas;
+    std::unique_ptr<LongPress> m_canvasLongPress; // context menu by pressing and holding
     std::unique_ptr<VideoPanel> m_videoPanel;
     std::unique_ptr<QLabel> m_infoName;
     std::unique_ptr<QLabel> m_infoDate;

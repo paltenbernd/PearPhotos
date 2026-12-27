@@ -3,12 +3,14 @@
 
 #include "griddelegates.h"
 #include "gridmodels.h"
+#include "longpress.h"
 #include <QSet>
 #include <QButtonGroup>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QListView>
 #include <QMenu>
+#include <QPersistentModelIndex>
 #include <QSlider>
 #include <QStackedWidget>
 #include <QToolButton>
@@ -27,12 +29,22 @@ struct MoveTarget
 // The photo grid: square tiles, extended selection, items can be dragged
 // out (onto a folder in the sidebar), files from the file manager can be
 // dropped in, Ctrl+wheel changes the tile size.
+// For touch screens (web version) a tap on a selected item deselects it, and in
+// "select mode" every tap adds an item to the selection or removes it.
 class GridView : public QListView
 {
     Q_OBJECT
 public:
     // Creates the grid.
     explicit GridView(QWidget *parent = nullptr);
+
+    // Touch selection (web version): a tap on a selected item deselects it.
+    void setTouchSelection(bool on);
+    bool touchSelection() const;
+
+    // Select mode: every tap adds an item to the selection or removes it, nothing is opened.
+    void setSelectMode(bool on);
+    bool isSelectMode() const;
 
 signals:
     // Files were dropped from outside.
@@ -57,6 +69,23 @@ protected:
     void keyPressEvent(QKeyEvent *event) override;
     // Drags only start from selected items (a click-and-drag elsewhere selects a range).
     void startDrag(Qt::DropActions supportedActions) override;
+    // Taps of the touch selection and the select mode; everything else as usual.
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
+
+private:
+    // Starts a tap at position: the selection of the item there is toggled when the finger
+    // is lifted on it without having moved.
+    void beginTap(const QPoint &position);
+
+    bool m_touchSelection = false;
+    bool m_selectMode = false;
+    bool m_ownPress = false;    // the current press is a tap handled here
+    bool m_tapPending = false;  // ... and has not moved
+    QPoint m_tapStart;
+    QPersistentModelIndex m_tapIndex;
 };
 
 // The "Years" and "Months" tiles; reports size changes so the tiles can fill the width.
@@ -142,6 +171,8 @@ public:
     void updateFonts();
 
     // Parts (for tests).
+    QToolButton &selectButton();
+    QToolButton &deselectButton();
     MediaGridModel &gridModel();
     GridView &gridView();
     CardView &cardView();
@@ -188,6 +219,10 @@ private slots:
     void onOpenCurrent();
     // The selection changed: enable the buttons.
     void onSelectionChanged();
+    // "Select" / "Done": switches the select mode of the grid.
+    void onSelectButton(bool on);
+    // "Deselect All".
+    void onDeselectButton();
     // The grid was scrolled: show the date of what is visible.
     void updateVisibleDate();
 
@@ -264,6 +299,8 @@ private:
     std::unique_ptr<QToolButton> m_monthsButton;
     std::unique_ptr<QToolButton> m_allButton;
     std::unique_ptr<QSlider> m_sizeSlider;
+    std::unique_ptr<QToolButton> m_selectButton;   // web version: select mode
+    std::unique_ptr<QToolButton> m_deselectButton; // web version: deselect all
     std::unique_ptr<QToolButton> m_importButton;
     std::unique_ptr<QToolButton> m_favoriteButton;
     std::unique_ptr<QToolButton> m_moveButton;
@@ -274,6 +311,7 @@ private:
     std::unique_ptr<QToolButton> m_restoreButton;
     std::unique_ptr<QToolButton> m_mergeButton;
     std::unique_ptr<GridView> m_grid;
+    std::unique_ptr<LongPress> m_gridLongPress; // context menu by pressing and holding
     std::unique_ptr<CardView> m_cards;
     std::unique_ptr<QLabel> m_empty;
 };

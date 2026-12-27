@@ -53,6 +53,9 @@ done
 sed -e 's|<title>pearphotos</title>|<title>Pear Photos</title>|' "$APP/pearphotos.html" > "$OUT/index.html"
 install -m 644 "$ROOT/resources/icons/pearphotos.svg" "$OUT/favicon.svg"
 sed -i 's|</head>|  <link rel="icon" type="image/svg+xml" href="favicon.svg">\n</head>|' "$OUT/index.html"
+# touch screens (iPad): pressing and holding opens the context menu of Pear Photos, not the
+# callout, magnifier or text selection of the browser
+sed -i 's|</head>|  <style>#screen, #screen * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }</style>\n</head>|' "$OUT/index.html"
 chmod 644 "$OUT/index.html"
 
 # pre-compressed files for nginx "gzip_static on"

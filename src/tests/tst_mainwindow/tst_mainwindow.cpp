@@ -32,6 +32,8 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QMediaPlayer>
+#include <QMenu>
+#include <algorithm>
 #include <QMessageBox>
 #include <QTest>
 #include <QVideoWidget>
@@ -79,6 +81,11 @@ private slots:
     void dialogsDoNotBlock();
     // A click on the status line shows what is going on (activity log), without blocking.
     void statusLineShowsActivity();
+    // Touch screens (web version): a tap on a selected medium deselects it, a double tap opens;
+    // in select mode ("Select") every tap adds a medium or removes it, "Deselect All" empties it.
+    void touchSelection();
+    // Pressing and holding a medium opens its context menu; a short or moving press does not.
+    void longPressOpensContextMenu();
     void cleanup();
     // Without accounts the settings page is shown (inside the window).
     void startsWithSettingsWithoutAccounts();
@@ -1023,6 +1030,112 @@ void TestMainWindow::statusLineShowsActivity()
     QTRY_VERIFY(window.activity().text().contains(QStringLiteral("GET /big.mov  ...")));
     ActivityLog::end(id, QStringLiteral("200"));
     QTRY_VERIFY(window.activity().text().contains(QStringLiteral("GET /big.mov  -> 200")));
+}
+
+// The middle of the tile of row in the grid.
+static QPoint tileCenter(const GridView &grid, const MediaGridModel &model, int row)
+{
+    return grid.visualRect(model.index(row, 0)).center();
+}
+
+// Taps.
+void TestMainWindow::touchSelection()
+{
+    fill(6);
+    MainWindow window(m_dir->path(), false);
+    window.resize(900, 600);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    LibraryView &library = window.library();
+    library.setMode(LibraryView::Mode::All);
+    const MediaGridModel &model = library.gridModel();
+    GridView &grid = library.gridView();
+    grid.setTouchSelection(true);
+    QSignalSpy opened(&library, &LibraryView::openRequested);
+
+    // tap: select, tap again: deselect, tap another one: only that one
+    QTest::mouseClick(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 0));
+    QCOMPARE(library.selectedIds(), QList<qint64>({model.itemAt(0).id}));
+    QTest::mouseClick(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 0));
+    QVERIFY(library.selectedIds().isEmpty());
+    QTest::mouseClick(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 1));
+    QTest::mouseClick(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 2));
+    QCOMPARE(library.selectedIds(), QList<qint64>({model.itemAt(2).id}));
+
+    // a double tap opens, also a selected medium
+    QTest::mouseDClick(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 2));
+    QCOMPARE(opened.count(), 1);
+    QCOMPARE(opened.takeFirst().at(0).toLongLong(), model.itemAt(2).id);
+
+    // select mode: taps add and remove, nothing is opened
+    library.selectIds({model.itemAt(2).id});
+    library.selectButton().setChecked(true);
+    QVERIFY(grid.isSelectMode());
+    QCOMPARE(library.selectButton().text(), QStringLiteral("Done"));
+    QTest::mouseClick(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 3));
+    QTest::mouseClick(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 5));
+    QCOMPARE(library.selectedIds().size(), 3);
+    QTest::mouseClick(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 2));
+    QList<qint64> selected = library.selectedIds();
+    std::sort(selected.begin(), selected.end());
+    QList<qint64> expected = {model.itemAt(3).id, model.itemAt(5).id};
+    std::sort(expected.begin(), expected.end());
+    QCOMPARE(selected, expected);
+    QTest::mouseDClick(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 4));
+    QCOMPARE(opened.count(), 0);
+    // a tap that moves is no tap
+    QTest::mousePress(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 1));
+    QTest::mouseMove(grid.viewport(), tileCenter(grid, model, 1) + QPoint(40, 0));
+    QTest::mouseRelease(grid.viewport(), Qt::LeftButton, {}, tileCenter(grid, model, 1));
+    QCOMPARE(library.selectedIds().size(), 2);
+
+    // deselect all, done
+    library.deselectButton().click();
+    QVERIFY(library.selectedIds().isEmpty());
+    library.selectButton().setChecked(false);
+    QVERIFY(!grid.isSelectMode());
+    QCOMPARE(library.selectButton().text(), QStringLiteral("Select"));
+    QVERIFY(!library.selectButton().isVisibleTo(&library)); // only in the web version
+}
+
+// Pressing and holding.
+void TestMainWindow::longPressOpensContextMenu()
+{
+    fill(4);
+    MainWindow window(m_dir->path(), false);
+    window.resize(900, 600);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    LibraryView &library = window.library();
+    library.setMode(LibraryView::Mode::All);
+    const MediaGridModel &model = library.gridModel();
+    GridView &grid = library.gridView();
+    const QPoint at = grid.visualRect(model.index(1, 0)).center();
+
+    // short: no menu
+    QTest::mouseClick(grid.viewport(), Qt::LeftButton, {}, at);
+    QTest::qWait(LongPress::kDelayMs + 200);
+    QVERIFY(!QApplication::activePopupWidget());
+
+    // moving: no menu
+    QTest::mousePress(grid.viewport(), Qt::LeftButton, {}, at);
+    QTest::mouseMove(grid.viewport(), at + QPoint(0, 3 * LongPress::kSlop));
+    QTest::qWait(LongPress::kDelayMs + 200);
+    QVERIFY(!QApplication::activePopupWidget());
+    QTest::mouseRelease(grid.viewport(), Qt::LeftButton, {}, at + QPoint(0, 3 * LongPress::kSlop));
+    library.selectIds({});
+
+    // held: the context menu of the medium
+    QTest::mousePress(grid.viewport(), Qt::LeftButton, {}, at);
+    QTRY_VERIFY_WITH_TIMEOUT(QApplication::activePopupWidget(), 3000);
+    QMenu *menu = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+    QVERIFY(menu);
+    QVERIFY(!menu->actions().isEmpty());
+    QCOMPARE(menu->actions().first()->text(), QStringLiteral("Open"));
+    QCOMPARE(library.selectedIds(), QList<qint64>({model.itemAt(1).id}));
+    menu->close();
+    QTest::mouseRelease(grid.viewport(), Qt::LeftButton, {}, at);
+    QCOMPARE(library.selectedIds(), QList<qint64>({model.itemAt(1).id})); // lifting did nothing more
 }
 
 #include "tst_mainwindow.moc"

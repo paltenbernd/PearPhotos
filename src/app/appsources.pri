@@ -5,6 +5,7 @@ HEADERS += \
     $$PWD/griddelegates.h \
     $$PWD/gridmodels.h \
     $$PWD/libraryview.h \
+    $$PWD/longpress.h \
     $$PWD/mainwindow.h \
     $$PWD/propertiesdialog.h \
     $$PWD/redatedialog.h \
@@ -21,6 +22,7 @@ SOURCES += \
     $$PWD/griddelegates.cpp \
     $$PWD/gridmodels.cpp \
     $$PWD/libraryview.cpp \
+    $$PWD/longpress.cpp \
     $$PWD/mainwindow.cpp \
     $$PWD/propertiesdialog.cpp \
     $$PWD/redatedialog.cpp \

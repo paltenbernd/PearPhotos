@@ -63,6 +63,12 @@
   </supports>
 
   <releases>
+    <release version="1.0.8" date="2026-12-27">
+      <description>
+        <p>Touch screens: pressing and holding opens the context menu; web version: "Select" mode and "Deselect All".</p>
+        <p xml:lang="de">Touchscreens: Langes Drücken öffnet das Kontextmenü; Web-Version: Modus „Auswählen“ und „Alle abwählen“.</p>
+      </description>
+    </release>
     <release version="1.0.7" date="2026-12-23">
       <description>
         <p>Web version: videos are played by the video element of the browser (picture also on the iPad, HEVC in Safari).</p>

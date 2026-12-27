@@ -1,3 +1,11 @@
+pearphotos (1.0.8) unstable; urgency=medium
+
+  * Touch screens: pressing and holding opens the context menu; a tap on a
+    selected medium deselects it. Web version: "Select" mode for several
+    media and "Deselect All".
+
+ -- Peter Altenbernd <peter.altenbernd@h-da.de>  Sun, 27 Dec 2026 12:30:00 +0100
+
 pearphotos (1.0.7) unstable; urgency=medium
 
   * Web version: videos are played by the video element of the browser with

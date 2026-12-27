@@ -2,6 +2,7 @@
 #define SIDEBAR_H
 
 #include "storage/librarystore.h"
+#include "longpress.h"
 #include "theme.h"
 #include <QAbstractListModel>
 #include <QHBoxLayout>
@@ -195,6 +196,7 @@ private:
     std::unique_ptr<QHBoxLayout> m_statusLayout;
     std::unique_ptr<QHBoxLayout> m_buttonLayout;
     std::unique_ptr<SidebarList> m_list;
+    std::unique_ptr<LongPress> m_listLongPress; // context menu by pressing and holding
     std::unique_ptr<QLabel> m_status;
     std::unique_ptr<QToolButton> m_cancelButton;
     std::unique_ptr<QProgressBar> m_progress;

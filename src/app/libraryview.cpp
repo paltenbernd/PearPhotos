@@ -8,6 +8,7 @@
 #include <QDragEnterEvent>
 #include <QLocale>
 #include <QMimeData>
+#include <QMouseEvent>
 #include <QScrollBar>
 #include <QTimer>
 #include <QUrl>
@@ -145,6 +146,105 @@ void GridView::startDrag(Qt::DropActions supportedActions)
     QListView::startDrag(supportedActions);
 }
 
+// Touch selection on or off.
+void GridView::setTouchSelection(bool on)
+{
+    m_touchSelection = on;
+}
+
+// Whether a tap on a selected item deselects it.
+bool GridView::touchSelection() const
+{
+    return m_touchSelection;
+}
+
+// Select mode on or off.
+void GridView::setSelectMode(bool on)
+{
+    m_selectMode = on;
+    m_ownPress = false;
+    m_tapPending = false;
+}
+
+// Whether every tap toggles the selection.
+bool GridView::isSelectMode() const
+{
+    return m_selectMode;
+}
+
+// Starts a tap.
+void GridView::beginTap(const QPoint &position)
+{
+    m_ownPress = true;
+    m_tapPending = true;
+    m_tapStart = position;
+    m_tapIndex = QPersistentModelIndex(indexAt(position));
+}
+
+// A tap of the select mode, a tap on a selected item (touch selection), or as usual.
+void GridView::mousePressEvent(QMouseEvent *event)
+{
+    m_ownPress = false;
+    m_tapPending = false;
+    const QPoint position = event->position().toPoint();
+    const QModelIndex index = indexAt(position);
+    const bool plain = event->button() == Qt::LeftButton && event->modifiers() == Qt::NoModifier;
+    if (plain && (m_selectMode || (m_touchSelection && index.isValid() && selectionModel()->isSelected(index)))) {
+        beginTap(position);
+        if (index.isValid())
+            selectionModel()->setCurrentIndex(index, QItemSelectionModel::NoUpdate);
+        event->accept();
+        return;
+    }
+    QListView::mousePressEvent(event);
+}
+
+// A tap that moves is no tap (and does not drag or select a range).
+void GridView::mouseMoveEvent(QMouseEvent *event)
+{
+    if (m_ownPress && (event->buttons() & Qt::LeftButton)) {
+        if ((event->position().toPoint() - m_tapStart).manhattanLength() > LongPress::kSlop)
+            m_tapPending = false;
+        event->accept();
+        return;
+    }
+    m_ownPress = false;
+    QListView::mouseMoveEvent(event);
+}
+
+// The finger is lifted: a tap toggles the selection of its item.
+void GridView::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (!m_ownPress) {
+        QListView::mouseReleaseEvent(event);
+        return;
+    }
+    m_ownPress = false;
+    const bool tap = m_tapPending && m_tapIndex.isValid() && indexAt(event->position().toPoint()) == m_tapIndex;
+    m_tapPending = false;
+    if (tap)
+        selectionModel()->select(QModelIndex(m_tapIndex), QItemSelectionModel::Toggle);
+    event->accept();
+}
+
+// Select mode: a double tap is two taps. Touch selection: a double tap always opens.
+void GridView::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    if (m_selectMode) {
+        mousePressEvent(event);
+        return;
+    }
+    const QModelIndex index = indexAt(event->position().toPoint());
+    if (m_touchSelection && event->button() == Qt::LeftButton && index.isValid()) {
+        m_ownPress = false;
+        m_tapPending = false;
+        event->accept();
+        emit doubleClicked(index);
+        return;
+    }
+    QListView::mouseDoubleClickEvent(event);
+}
+
 // Creates the view.
 CardView::CardView(QWidget *parent)
     : QListView(parent)
@@ -193,6 +293,8 @@ LibraryView::LibraryView(ThumbnailCache &cache, QWidget *parent)
     , m_monthsButton(std::make_unique<QToolButton>())
     , m_allButton(std::make_unique<QToolButton>())
     , m_sizeSlider(std::make_unique<QSlider>(Qt::Horizontal))
+    , m_selectButton(std::make_unique<QToolButton>())
+    , m_deselectButton(std::make_unique<QToolButton>())
     , m_importButton(std::make_unique<QToolButton>())
     , m_favoriteButton(std::make_unique<QToolButton>())
     , m_moveButton(std::make_unique<QToolButton>())
@@ -203,6 +305,7 @@ LibraryView::LibraryView(ThumbnailCache &cache, QWidget *parent)
     , m_restoreButton(std::make_unique<QToolButton>())
     , m_mergeButton(std::make_unique<QToolButton>())
     , m_grid(std::make_unique<GridView>())
+    , m_gridLongPress(std::make_unique<LongPress>(*m_grid->viewport()))
     , m_cards(std::make_unique<CardView>())
     , m_empty(std::make_unique<QLabel>())
 {
@@ -241,6 +344,13 @@ LibraryView::LibraryView(ThumbnailCache &cache, QWidget *parent)
     m_sizeSlider->setFixedWidth(110);
     m_sizeSlider->setToolTip(tr("Size of the thumbnails (also Ctrl+mouse wheel)"));
 
+    m_selectButton->setText(tr("Select"));
+    m_selectButton->setToolTip(tr("Select several photos and videos by tapping them"));
+    m_selectButton->setCheckable(true);
+    m_selectButton->setAutoRaise(true);
+    m_deselectButton->setText(tr("Deselect All"));
+    m_deselectButton->setAutoRaise(true);
+    m_grid->setTouchSelection(WebPlatform::isWeb());
     setupToolButton(*m_importButton, Theme::Glyph::Import, tr("Import photos and videos into this folder ..."));
     setupToolButton(*m_favoriteButton, Theme::Glyph::Heart, tr("Favorite"));
     setupToolButton(*m_moveButton, Theme::Glyph::Move, tr("Move to Nextcloud"));
@@ -267,6 +377,8 @@ LibraryView::LibraryView(ThumbnailCache &cache, QWidget *parent)
     m_rightLayout->addWidget(m_sizeSlider.get());
     m_rightLayout->addSpacing(10);
     m_rightLayout->addWidget(m_slideshowButton.get());
+    m_rightLayout->addWidget(m_selectButton.get());
+    m_rightLayout->addWidget(m_deselectButton.get());
     m_rightLayout->addWidget(m_importButton.get());
     m_rightLayout->addWidget(m_favoriteButton.get());
     m_rightLayout->addWidget(m_moveButton.get());
@@ -311,6 +423,8 @@ LibraryView::LibraryView(ThumbnailCache &cache, QWidget *parent)
     connect(m_grid.get(), &GridView::zoomSteps, this, &LibraryView::onZoomSteps);
     connect(m_grid.get(), &GridView::resized, this, &LibraryView::updateTileSize);
     connect(m_grid.get(), &GridView::customContextMenuRequested, this, &LibraryView::onContextMenu);
+    connect(m_selectButton.get(), &QToolButton::toggled, this, &LibraryView::onSelectButton);
+    connect(m_deselectButton.get(), &QToolButton::clicked, this, &LibraryView::onDeselectButton);
     connect(m_grid->selectionModel(), &QItemSelectionModel::selectionChanged, this, &LibraryView::onSelectionChanged);
     connect(m_grid->verticalScrollBar(), &QScrollBar::valueChanged, this, &LibraryView::updateVisibleDate);
     connect(m_sizeSlider.get(), &QSlider::valueChanged, this, &LibraryView::onSliderMoved);
@@ -428,6 +542,10 @@ void LibraryView::setMode(Mode mode)
     if (rebuild)
         m_cardsModel->setCards(CardsModel::build(m_gridModel->items(), mode == Mode::Years));
     m_sizeSlider->setVisible(mode == Mode::All);
+    if (mode != Mode::All)
+        m_selectButton->setChecked(false);
+    m_selectButton->setVisible(WebPlatform::isWeb() && mode == Mode::All);
+    m_deselectButton->setVisible(WebPlatform::isWeb() && mode == Mode::All && !selectedIds().isEmpty());
     if (m_gridModel->rowCount() == 0)
         m_stack->setCurrentWidget(m_empty.get());
     else if (mode == Mode::All)
@@ -584,7 +702,35 @@ void LibraryView::onSelectionChanged()
     m_deleteButton->setEnabled(any);
     m_restoreButton->setEnabled(any);
     m_mergeButton->setEnabled(m_gridModel->rowCount() > 0);
+    m_deselectButton->setVisible(WebPlatform::isWeb() && m_mode == Mode::All && any);
     updateVisibleDate();
+}
+
+// Select mode on ("Select") or off ("Done").
+void LibraryView::onSelectButton(bool on)
+{
+    m_grid->setSelectMode(on);
+    m_selectButton->setText(on ? tr("Done") : tr("Select"));
+    m_selectButton->setToolTip(on ? tr("End selecting: a double tap opens a photo or video again")
+                                  : tr("Select several photos and videos by tapping them"));
+}
+
+// Deselects everything.
+void LibraryView::onDeselectButton()
+{
+    m_grid->clearSelection();
+}
+
+// The button of the select mode (for tests).
+QToolButton &LibraryView::selectButton()
+{
+    return *m_selectButton;
+}
+
+// The button "Deselect All" (for tests).
+QToolButton &LibraryView::deselectButton()
+{
+    return *m_deselectButton;
 }
 
 // The summary of the shown items.
@@ -876,8 +1022,9 @@ void LibraryView::onProperties()
 void LibraryView::onContextMenu(const QPoint &position)
 {
     const QModelIndex index = m_grid->indexAt(position);
-    if (index.isValid() && !m_grid->selectionModel()->isSelected(index))
-        m_grid->selectionModel()->select(index, QItemSelectionModel::ClearAndSelect);
+    if (index.isValid() && !m_grid->selectionModel()->isSelected(index)) // select mode: add it
+        m_grid->selectionModel()->select(index, m_grid->isSelectMode() ? QItemSelectionModel::Select
+                                                                       : QItemSelectionModel::ClearAndSelect);
     const QList<qint64> ids = selectedIds();
     m_contextMenu = std::make_unique<QMenu>(this); // popup(), not exec(): the browser cannot wait
     QMenu &menu = *m_contextMenu;
